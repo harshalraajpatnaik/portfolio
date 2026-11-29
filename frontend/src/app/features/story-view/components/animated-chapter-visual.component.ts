@@ -34,16 +34,20 @@ import { StoryChapter } from '../data/story-chapters.data';
           loading="eager"
           class="cinema-art w-full h-full object-cover select-none">
 
-        <!-- Google Flow Animated Character Loop (Plays smoothly on top when motionEnabled & clip loaded) -->
-        <img
-          *ngIf="motionEnabled && (chapter.animatedMediaUrl || chapter.videoUrl) && shouldLoadAnimation"
-          [src]="chapter.animatedMediaUrl"
-          [alt]="chapter.title + ' animated scene'"
-          loading="lazy"
-          (load)="flowLoaded = true"
+        <!-- Real MP4 Cinema Loop for Mobile/Tablet cards -->
+        <video
+          *ngIf="motionEnabled && chapter.videoUrl && shouldLoadAnimation"
+          [src]="chapter.videoUrl"
+          [muted]="!(audioEnabled && isActiveChapter)"
+          autoplay
+          loop
+          playsinline
+          preload="metadata"
+          (loadeddata)="flowLoaded = true"
           class="absolute inset-0 w-full h-full object-cover select-none transition-opacity duration-500"
           [class.opacity-100]="flowLoaded"
           [class.opacity-0]="!flowLoaded">
+        </video>
 
         <!-- ── CH 00: Emerging Dawn Sunbeams & Forward Dust Motes ─────────────── -->
         <ng-container *ngIf="chapter.index === 0">
@@ -317,6 +321,8 @@ export class AnimatedChapterVisualComponent implements OnChanges {
   @Input() motionEnabled = true;
   @Input() breakthroughFast = false;
   @Input() shouldLoadAnimation = true;
+  @Input() isActiveChapter = false;
+  @Input() audioEnabled = false;
 
   @Output() openPrimaryAction = new EventEmitter<void>();
   @Output() toggleBreakthrough = new EventEmitter<void>();

@@ -18,10 +18,10 @@ import { ProfileQuickSection } from './profile-quick-drawer.component';
         <!-- Left: Active Chapter Indicator + Quick Section Anchors (Desktop) -->
         <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
           <span class="px-1.5 sm:px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/35 text-amber-400 font-mono text-[10px] font-bold whitespace-nowrap flex-shrink-0">
-            CH {{ activeChapter.code }}
+            CH {{ isConnectActive ? '08' : activeChapter.code }}
           </span>
           <span class="text-xs font-medium text-[#F4F2ED] truncate hidden sm:inline">
-            {{ activeChapter.navLabel }}
+            {{ isConnectActive ? 'Connect' : activeChapter.navLabel }}
           </span>
 
           <div class="hidden xl:flex items-center gap-1 ml-2 pl-2 border-l border-[#F4F2ED]/10">
@@ -91,13 +91,24 @@ import { ProfileQuickSection } from './profile-quick-drawer.component';
           *ngFor="let ch of chapters; let i = index"
           type="button"
           (click)="selectChapter.emit(i)"
-          [attr.aria-current]="activeIndex === i ? 'step' : null"
+          [attr.aria-current]="!isConnectActive && activeIndex === i ? 'step' : null"
           class="px-2 sm:px-2.5 py-1 rounded-lg font-mono text-[10px] transition-all cursor-pointer whitespace-nowrap flex items-center gap-1"
-          [ngClass]="activeIndex === i
+          [ngClass]="!isConnectActive && activeIndex === i
             ? 'bg-amber-500 text-[#090B10] font-bold'
             : 'text-[#B6BCCB] hover:text-white hover:bg-[#F4F2ED]/8'">
           <span>{{ ch.code }}</span>
           <span class="hidden md:inline">· {{ ch.navLabel }}</span>
+        </button>
+        <button
+          type="button"
+          (click)="selectConnect.emit()"
+          [attr.aria-current]="isConnectActive ? 'step' : null"
+          class="px-2 sm:px-2.5 py-1 rounded-lg font-mono text-[10px] transition-all cursor-pointer whitespace-nowrap flex items-center gap-1"
+          [ngClass]="isConnectActive
+            ? 'bg-amber-500 text-[#090B10] font-bold'
+            : 'text-[#B6BCCB] hover:text-white hover:bg-[#F4F2ED]/8'">
+          <span>08</span>
+          <span class="hidden md:inline">· Connect</span>
         </button>
       </div>
     </div>
@@ -111,10 +122,12 @@ export class StoryNavHudComponent {
   @Input({ required: true }) chapters!: StoryChapter[];
   @Input({ required: true }) activeChapter!: StoryChapter;
   @Input() activeIndex = 0;
+  @Input() isConnectActive = false;
   @Input() motionEnabled = true;
   @Input() audioEnabled = false;
 
   @Output() selectChapter = new EventEmitter<number>();
+  @Output() selectConnect = new EventEmitter<void>();
   @Output() openProfileSection = new EventEmitter<ProfileQuickSection>();
   @Output() exploreProfile = new EventEmitter<void>();
   @Output() skipStory = new EventEmitter<void>();

@@ -32,6 +32,16 @@ export type PortfolioMode = 'pokemon' | 'recruiter' | 'story';
           <p class="text-xs sm:text-base text-white/70 max-w-xl mx-auto leading-relaxed">
             Select how you would like to explore Harshal's distributed cloud systems, enterprise track record at Tata Communications, and IIM Kozhikode strategy capstone.
           </p>
+
+          <!-- Desktop / Laptop Recommendation Disclaimer -->
+          <div class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl border border-amber-500/35 bg-amber-500/10 text-amber-300 text-[11px] sm:text-xs font-mono max-w-2xl mx-auto">
+            <svg class="w-4 h-4 flex-shrink-0 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+              <line x1="8" y1="21" x2="16" y2="21"/>
+              <line x1="12" y1="17" x2="12" y2="21"/>
+            </svg>
+            <span>Best experienced on a <strong>Desktop or Laptop</strong> for full-screen video playback, cinema sound, and wide interactive layouts.</span>
+          </div>
         </div>
 
         <!-- Three Interface Choice Cards -->
@@ -63,8 +73,11 @@ export type PortfolioMode = 'pokemon' | 'recruiter' | 'story';
               <!-- Title & Tagline -->
               <div>
                 <div class="text-xs font-mono font-bold text-energy mb-1">OPTION 01</div>
-                <h2 class="text-lg sm:text-xl font-black tracking-tight text-white group-hover:text-energy transition-colors">
-                  Pokédex Pro Experience ⚡
+                <h2 class="text-lg sm:text-xl font-black tracking-tight text-white group-hover:text-energy transition-colors flex items-center gap-2">
+                  <span>Pokédex Pro Experience</span>
+                  <svg class="w-5 h-5 text-energy flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
                 </h2>
                 <p class="text-xs sm:text-[13px] text-white/70 mt-2 leading-relaxed">
                   Explore Harshal's engineering achievements framed as a nostalgic Kanto League adventure:
@@ -122,8 +135,12 @@ export type PortfolioMode = 'pokemon' | 'recruiter' | 'story';
               <!-- Title & Tagline -->
               <div>
                 <div class="text-xs font-mono font-bold text-cyan-glow mb-1">OPTION 02</div>
-                <h2 class="text-lg sm:text-xl font-black tracking-tight text-white group-hover:text-cyan-glow transition-colors">
-                  Executive Recruiter Mode 💼
+                <h2 class="text-lg sm:text-xl font-black tracking-tight text-white group-hover:text-cyan-glow transition-colors flex items-center gap-2">
+                  <span>Executive Recruiter Mode</span>
+                  <svg class="w-5 h-5 text-cyan-glow flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+                    <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+                  </svg>
                 </h2>
                 <p class="text-xs sm:text-[13px] text-white/70 mt-2 leading-relaxed">
                   Designed for top-tier recruiters, hiring managers, and engineering leadership:
@@ -175,7 +192,7 @@ export type PortfolioMode = 'pokemon' | 'recruiter' | 'story';
                     <circle cx="12" cy="12" r="10"/>
                     <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
                   </svg>
-                  <span class="text-xs font-mono font-bold text-amber-400">SCROLL · 3D · MOTION</span>
+                  <span class="text-xs font-mono font-bold text-amber-400">CINEMA · FILM · SOUND</span>
                 </div>
                 <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/30 text-amber-400">
                   IMMERSIVE
@@ -194,7 +211,7 @@ export type PortfolioMode = 'pokemon' | 'recruiter' | 'story';
                   </svg>
                 </h2>
                 <p class="text-xs sm:text-[13px] text-white/70 mt-2 leading-relaxed">
-                  An 8-chapter interactive architectural short film chronicling Harshal's evolution from systems builder to Tech × Business strategist:
+                  A 9-chapter interactive animated short film chronicling Harshal's evolution from systems builder to Tech × Business strategist:
                 </p>
               </div>
 
@@ -203,11 +220,11 @@ export type PortfolioMode = 'pokemon' | 'recruiter' | 'story';
                 <li class="flex items-start gap-2">
                   <!-- Arrow right SVG -->
                   <svg class="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-                  <span>Consistent stylized 3D character &amp; chapter film from loader</span>
+                  <span>Full-screen cross-faded cinema video &amp; native film audio</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <svg class="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-                  <span>Chapters 00–07: SRM Chennai ➔ Tata Comm ➔ Novamesh ➔ IIM Kozhikode</span>
+                  <span>Chapters 00–08: SRM Chennai ➔ Tata Comm ➔ Novamesh ➔ IIMK ➔ Connect</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <svg class="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>

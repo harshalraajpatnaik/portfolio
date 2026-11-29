@@ -1,47 +1,36 @@
 <!-- ═══════════════════════════════════════════════════════════════════════════
      HARSHAL — THE STORY OF A BUILDER
-     Cinematic 3D Interactive Story Portfolio (Chapters 00 – 07)
-     Full-Screen Open Background 3D Character + Contextual Architecture
-     Bottom-Right Sticky Google Flow Film Frame & Crisp 6-Col Narrative Cards
+     Cinematic Interactive Story Portfolio (Chapters 00 – 07)
+     Dual-Buffer Smooth MP4 Cinema Stage (With Sound) + Compact Director HUD
      ═══════════════════════════════════════════════════════════════════════════ -->
 
 <div class="story-shell relative min-h-screen bg-[#090B10] text-[#F4F2ED] font-sans overflow-x-clip">
 
-  <!-- Full-Screen Background 3D Interactive Stage (Upper-Right Open Sky) -->
-  <div
-    #stageContainer
-    id="story-bg-stage"
-    (click)="onStageClick($event)"
-    class="fixed inset-0 z-0 w-full h-full cursor-pointer">
-
-    <canvas
-      *ngIf="webglActive"
-      #stageCanvas
-      id="story-bg-canvas"
-      class="w-full h-full block"
-      [attr.aria-label]="'Interactive 3D character in ' + activeChapter.location">
-    </canvas>
-
-    <img
-      *ngIf="!webglActive"
-      [src]="activeChapter.fallbackImage"
-      [alt]="activeChapter.title"
-      class="w-full h-full object-cover opacity-55">
-
-    <!-- Left-biased atmospheric scrim so left narrative cards stay sharp while upper-right 3D character stays unobstructed -->
-    <div
-      class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#090B10]/85 via-[#090B10]/22 to-transparent">
-    </div>
-  </div>
+  <!-- Full-Screen Dual-Buffer Smooth Cross-Fade MP4 Cinema Stage (Desktop >= 1024px) -->
+  <app-cinema-video-stage
+    *ngIf="!isMobileLayout"
+    [chapters]="chapters"
+    [activeIndex]="activeChapterIndex"
+    [motionEnabled]="motionEnabled"
+    [audioEnabled]="audioEnabled"
+    [manualPaused]="manualPaused"
+    [duckAudio]="profileDrawerOpen || breakthroughOpen || workshopOpen"
+    (stageClicked)="onStageClick()"
+    (progressChange)="videoProgress = $event"
+    (playingChange)="videoPlaying = $event"
+    (audioAutoplayBlocked)="audioEnabled = false">
+  </app-cinema-video-stage>
 
   <!-- Persistent Recruiter & Story Navigation HUD -->
   <app-story-nav-hud
     [chapters]="chapters"
     [activeChapter]="activeChapter"
     [activeIndex]="activeChapterIndex"
+    [isConnectActive]="connectActive"
     [motionEnabled]="motionEnabled"
     [audioEnabled]="audioEnabled"
     (selectChapter)="selectChapter($event)"
+    (selectConnect)="scrollToConnect()"
     (openProfileSection)="openProfileSection($event)"
     (exploreProfile)="switchToRecruiter()"
     (skipStory)="skipStory()"
@@ -54,13 +43,13 @@
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
 
-      <!-- ── LEFT COLUMN: Complete Natural-Height Narrative Chapters (6 Cols) ── -->
-      <div class="lg:col-span-6 space-y-12 sm:space-y-16">
+      <!-- ── LEFT COLUMN: Complete Natural-Height Narrative Chapters (6 Cols capped at 540px for open right cinema stage) ── -->
+      <div class="lg:col-span-6 lg:max-w-[540px] space-y-12 sm:space-y-16">
 
         <article
           *ngFor="let ch of chapters; let i = index"
           [id]="ch.id"
-          class="scroll-mt-28 sm:scroll-mt-28 rounded-2xl bg-[#0D1018] border border-[#F4F2ED]/12 p-5 sm:p-7 shadow-xl space-y-4 transition-colors"
+          class="scroll-mt-28 sm:scroll-mt-28 rounded-2xl bg-[#0D1018]/90 backdrop-blur-md border border-[#F4F2ED]/14 p-5 sm:p-6 shadow-2xl space-y-3.5 transition-colors"
           [class.border-amber-500-active]="activeChapterIndex === i">
 
           <!-- Chapter Tag & Period -->
@@ -91,13 +80,15 @@
             "{{ ch.coreLine }}"
           </blockquote>
 
-          <!-- Mobile / Tablet Inline Animated Flow Visual (< 1024px) -->
+          <!-- Mobile / Tablet Inline Animated MP4 Player (< 1024px) -->
           <div class="lg:hidden pt-1" (click)="handleChapterAction(ch)">
             <app-animated-chapter-visual
               [chapter]="ch"
               [motionEnabled]="motionEnabled"
               [breakthroughFast]="breakthroughFast"
-              [shouldLoadAnimation]="i === activeChapterIndex || (i - activeChapterIndex >= -1 && i - activeChapterIndex <= 1)"
+              [shouldLoadAnimation]="isMobileLayout && (i === activeChapterIndex || (i - activeChapterIndex >= -1 && i - activeChapterIndex <= 1))"
+              [isActiveChapter]="i === activeChapterIndex"
+              [audioEnabled]="audioEnabled"
               (openPrimaryAction)="handleChapterAction(ch)"
               (toggleBreakthrough)="onBreakthroughToggle(!breakthroughFast)">
             </app-animated-chapter-visual>
@@ -208,11 +199,11 @@
           </div>
         </article>
 
-        <!-- Chapter 07 Epilogue & Direct Recruiter Connection Gateway -->
-        <section id="story-connect" class="scroll-mt-28 rounded-2xl bg-[#0D1018] border border-[#F4F2ED]/15 p-6 sm:p-8 space-y-6 shadow-2xl">
+        <!-- Chapter 08 Epilogue & Direct Recruiter Connection Gateway -->
+        <section id="story-connect" class="scroll-mt-28 rounded-2xl bg-[#0D1018]/90 backdrop-blur-md border border-[#F4F2ED]/15 p-6 sm:p-8 space-y-6 shadow-2xl">
           <div class="space-y-2 pb-5 border-b border-[#F4F2ED]/10">
             <div class="text-xs font-mono text-amber-400 uppercase tracking-wider font-bold">
-              CHAPTER 07 · CONNECT &amp; EXPLORE
+              CHAPTER 08 · CONNECT &amp; EXPLORE
             </div>
             <h2 class="text-2xl sm:text-3xl font-extrabold text-[#F4F2ED]">
               Ready for High-Impact Technology &amp; Product Conversations
@@ -279,20 +270,98 @@
 
       </div>
 
-      <!-- ── RIGHT COLUMN: Lower-Right Sticky Google Flow Film Frame (Desktop >= 1024px) ── -->
-      <!-- Docked near viewport bottom so the upper-right sky reveals the sculpted 3D background character unobstructed -->
-      <aside class="hidden lg:block lg:col-span-5 lg:col-start-8 lg:sticky lg:top-[calc(100vh-365px)]">
+      <!-- ── RIGHT COLUMN: Minimalist Lower-Right Cinema Director Controls (Desktop >= 1024px) ── -->
+      <!-- Keeps 85%+ of the right viewport unobstructed for the full-bleed animated MP4 character stage -->
+      <aside class="hidden lg:block lg:col-span-5 lg:col-start-8 lg:sticky lg:top-[calc(100vh-232px)]">
 
-        <!-- Synchronized Google Flow Character-in-Action Film Frame -->
-        <div (click)="handleChapterAction(activeChapter)" class="cursor-pointer">
-          <app-animated-chapter-visual
-            [chapter]="activeChapter"
-            [motionEnabled]="motionEnabled"
-            [breakthroughFast]="breakthroughFast"
-            [shouldLoadAnimation]="true"
-            (openPrimaryAction)="handleChapterAction(activeChapter)"
-            (toggleBreakthrough)="onBreakthroughToggle(!breakthroughFast)">
-          </app-animated-chapter-visual>
+        <div class="rounded-2xl overflow-hidden bg-[#0B0E16]/90 backdrop-blur-xl border border-[#F4F2ED]/20 shadow-[0_24px_65px_rgba(0,0,0,0.8)] transition-colors hover:border-amber-500/40">
+          <div class="p-4 space-y-3">
+
+            <!-- Top Bar: Now Playing + Sound Invite + Play/Pause -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full flex-shrink-0"
+                      [ngClass]="videoPlaying && motionEnabled && !manualPaused ? 'bg-amber-400 animate-pulse' : 'bg-[#848B9D]'">
+                </span>
+                <span class="font-mono text-[10.5px] font-bold tracking-wider text-amber-400 truncate">
+                  CH {{ connectActive ? '08' : activeChapter.code }} · {{ (connectActive ? 'Connect' : activeChapter.navLabel) | uppercase }}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button
+                  type="button"
+                  (click)="toggleAudio()"
+                  [attr.aria-pressed]="audioEnabled"
+                  class="px-2.5 py-1 rounded-md border font-mono text-[10px] font-bold transition-all cursor-pointer flex items-center gap-1"
+                  [ngClass]="audioEnabled
+                    ? 'bg-amber-500/20 border-amber-400/50 text-amber-300'
+                    : 'bg-[#131826] border-[#F4F2ED]/20 hover:border-amber-400/50 text-[#F4F2ED]'">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path *ngIf="audioEnabled" d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <line *ngIf="!audioEnabled" x1="22" y1="9" x2="16" y2="15"/>
+                    <line *ngIf="!audioEnabled" x1="16" y1="9" x2="22" y2="15"/>
+                  </svg>
+                  <span>{{ audioEnabled ? 'Film Sound On' : 'Enable Film Sound' }}</span>
+                </button>
+
+                <button
+                  type="button"
+                  (click)="toggleVideoPlay()"
+                  [attr.aria-label]="manualPaused ? 'Resume chapter video' : 'Pause chapter video'"
+                  title="Play / Pause scene"
+                  class="px-2 py-1 rounded-md bg-[#131826] border border-[#F4F2ED]/20 hover:border-amber-400/40 font-mono text-[10px] text-[#B6BCCB] hover:text-white transition-colors cursor-pointer">
+                  {{ manualPaused || !motionEnabled ? '▶' : '❚❚' }}
+                </button>
+              </div>
+            </div>
+
+            <!-- Chapter Hook Caption -->
+            <p class="text-xs text-[#F4F2ED]/95 leading-relaxed">
+              {{ connectActive ? 'Open to Engineering Architecture, Technical Product & Leadership roles—reach out directly.' : (activeChapter.curiosityHook || activeChapter.coreLine) }}
+            </p>
+
+            <!-- Chapter-Specific Interactive Strip + Primary Explore Link -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F4F2ED]/15">
+              <button
+                *ngIf="!connectActive && activeChapter.index === 3"
+                type="button"
+                (click)="onBreakthroughToggle(!breakthroughFast)"
+                class="px-2.5 py-1 rounded-md font-mono text-[10px] font-bold transition-colors cursor-pointer"
+                [ngClass]="breakthroughFast ? 'bg-emerald-500 text-[#090B10]' : 'bg-amber-500/20 border border-amber-500/40 text-amber-300 hover:bg-amber-500/30'">
+                {{ breakthroughFast ? 'Optimized ~80s (-92.59%) · Reset' : 'Run Speedup (~18m → ~80s)' }}
+              </button>
+
+              <span *ngIf="connectActive || activeChapter.index !== 3" class="text-[10.5px] font-mono text-[#B6BCCB] truncate">
+                {{ connectActive ? 'Direct Contact & Resume' : activeChapter.location }}
+              </span>
+
+              <button
+                *ngIf="!connectActive && activeChapter.actionLabel"
+                type="button"
+                (click)="handleChapterAction(activeChapter)"
+                class="ml-auto px-3 py-1 rounded-md bg-amber-500 hover:bg-amber-400 text-[#090B10] font-mono text-[10.5px] font-bold transition-colors cursor-pointer">
+                {{ activeChapter.actionLabel }} ↗
+              </button>
+
+              <button
+                *ngIf="connectActive"
+                type="button"
+                (click)="switchToRecruiter()"
+                class="ml-auto px-3 py-1 rounded-md bg-amber-500 hover:bg-amber-400 text-[#090B10] font-mono text-[10.5px] font-bold transition-colors cursor-pointer">
+                Explore My Profile ↗
+              </button>
+            </div>
+          </div>
+
+          <!-- Hairline Film Progress Indicator -->
+          <div class="h-[2.5px] w-full bg-[#F4F2ED]/10 overflow-hidden">
+            <div
+              class="h-full bg-amber-400 transition-all duration-200 ease-linear"
+              [style.width.%]="videoProgress">
+            </div>
+          </div>
         </div>
 
       </aside>

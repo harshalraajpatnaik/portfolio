@@ -1,14 +1,12 @@
 import {
   AfterViewInit,
   Component,
-  ElementRef,
   EventEmitter,
   HostListener,
   NgZone,
   OnDestroy,
   OnInit,
-  Output,
-  ViewChild
+  Output
 } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -17,13 +15,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PortfolioApiService } from '../../core/services/portfolio-api.service';
 import { STORY_CHAPTERS, StoryChapter } from './data/story-chapters.data';
 import { ProjectProvenance, STORY_PROJECTS, StoryProjectCaseStudy } from './data/story-projects.data';
-import { StoryStageService } from './engine/story-stage.service';
-import { StoryAudioService } from './engine/story-audio.service';
 import { StoryNavHudComponent } from './components/story-nav-hud.component';
 import { ProfileQuickDrawerComponent, ProfileQuickSection } from './components/profile-quick-drawer.component';
 import { BreakthroughCaseStudyComponent } from './components/breakthrough-case-study.component';
 import { WorkshopDrawerComponent } from './components/workshop-drawer.component';
 import { AnimatedChapterVisualComponent } from './components/animated-chapter-visual.component';
+import { CinemaVideoStageComponent } from './components/cinema-video-stage.component';
 
 @Component({
   selector: 'app-story-view',
@@ -35,25 +32,26 @@ import { AnimatedChapterVisualComponent } from './components/animated-chapter-vi
     ProfileQuickDrawerComponent,
     BreakthroughCaseStudyComponent,
     WorkshopDrawerComponent,
-    AnimatedChapterVisualComponent
+    AnimatedChapterVisualComponent,
+    CinemaVideoStageComponent
   ],
-  providers: [StoryStageService],
   templateUrl: './story-view.component.html',
   styleUrls: ['./story-view.component.scss']
 })
 export class StoryViewComponent implements OnInit, AfterViewInit, OnDestroy {
   @Output() modeChangeRequest = new EventEmitter<'recruiter' | 'pokemon'>();
 
-  @ViewChild('stageCanvas', { static: false }) stageCanvasRef?: ElementRef<HTMLCanvasElement>;
-  @ViewChild('stageContainer', { static: false }) stageContainerRef?: ElementRef<HTMLDivElement>;
-
   chapters: StoryChapter[] = STORY_CHAPTERS;
   projects: StoryProjectCaseStudy[] = STORY_PROJECTS;
   activeChapterIndex = 0;
+  connectActive = false;
 
   motionEnabled = true;
   audioEnabled = false;
-  webglActive = true;
+  manualPaused = false;
+  videoPlaying = true;
+  videoProgress = 0;
+  isMobileLayout = false;
   breakthroughFast = false;
 
   // Modals / Drawers
@@ -83,12 +81,9 @@ export class StoryViewComponent implements OnInit, AfterViewInit, OnDestroy {
 
   private scrollTriggers: ScrollTrigger[] = [];
   private fallbackObserver?: IntersectionObserver;
-  private stageResizeObserver?: ResizeObserver;
 
   constructor(
     private ngZone: NgZone,
-    private stage: StoryStageService,
-    private audio: StoryAudioService,
     private api: PortfolioApiService
   ) {}
 
@@ -102,18 +97,10 @@ export class StoryViewComponent implements OnInit, AfterViewInit, OnDestroy {
       window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const savedMotion = localStorage.getItem('hrp_story_motion');
     this.motionEnabled = savedMotion !== null ? savedMotion === 'true' : !prefersReduced;
+    this.updateViewportMode();
   }
 
   ngAfterViewInit(): void {
-    this.init3DStage();
-    if (this.stageContainerRef && typeof ResizeObserver !== 'undefined') {
-      this.stageResizeObserver = new ResizeObserver((entries) => {
-        for (const entry of entries) {
-          this.stage.resize(entry.contentRect.width, entry.contentRect.height);
-        }
-      });
-      this.stageResizeObserver.observe(this.stageContainerRef.nativeElement);
-    }
     // Defer ScrollTrigger setup one macrotask so initial scroll offsets never trigger NG0100
     setTimeout(() => {
       if (typeof window !== 'undefined') {
@@ -127,39 +114,6 @@ export class StoryViewComponent implements OnInit, AfterViewInit, OnDestroy {
     this.scrollTriggers.forEach((st) => st.kill());
     this.scrollTriggers = [];
     this.fallbackObserver?.disconnect();
-    this.stageResizeObserver?.disconnect();
-    this.stage.dispose();
-    this.audio.dispose();
-  }
-
-  private init3DStage(): void {
-    if (!this.stageCanvasRef || !this.stageContainerRef) {
-      this.webglActive = false;
-      return;
-    }
-
-    const ok = this.stage.init(
-      this.stageCanvasRef.nativeElement,
-      this.stageContainerRef.nativeElement,
-      this.activeChapterIndex,
-      this.motionEnabled,
-      (chapterIdx) => this.handleSceneObjectClick(chapterIdx)
-    );
-    this.webglActive = ok;
-  }
-
-  private handleSceneObjectClick(chapterIdx: number): void {
-    if (chapterIdx === 1) {
-      this.openProfileSection('education');
-    } else if (chapterIdx === 2) {
-      this.openWorkshop('PRODUCTION');
-    } else if (chapterIdx === 3) {
-      this.breakthroughOpen = true;
-    } else if (chapterIdx === 4) {
-      this.openWorkshop('ALL');
-    } else if (chapterIdx === 5) {
-      this.openWorkshop('ACADEMIC');
-    }
   }
 
   private initScrollChoreography(): void {
@@ -180,6 +134,27 @@ export class StoryViewComponent implements OnInit, AfterViewInit, OnDestroy {
           });
           this.scrollTriggers.push(st);
         });
+
+        const connectEl = document.getElementById('story-connect');
+        if (connectEl) {
+          const connectTrigger = ScrollTrigger.create({
+            trigger: connectEl,
+            start: 'top 58%',
+            end: 'bottom bottom',
+            onEnter: () => this.ngZone.run(() => {
+              this.activeChapterIndex = 7;
+              this.connectActive = true;
+            }),
+            onEnterBack: () => this.ngZone.run(() => {
+              this.activeChapterIndex = 7;
+              this.connectActive = true;
+            }),
+            onLeaveBack: () => this.ngZone.run(() => {
+              this.connectActive = false;
+            })
+          });
+          this.scrollTriggers.push(connectTrigger);
+        }
       } catch {
         this.setupFallbackObserver();
       }
@@ -208,20 +183,29 @@ export class StoryViewComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   private onChapterEntered(index: number): void {
+    this.connectActive = false;
     if (this.activeChapterIndex === index) return;
     this.activeChapterIndex = index;
-    this.stage.setChapter(index, !this.motionEnabled);
-    this.audio.playChapterChime();
+    this.videoProgress = 0;
   }
 
   selectChapter(index: number): void {
     if (index < 0 || index >= this.chapters.length) return;
+    this.connectActive = false;
     this.activeChapterIndex = index;
-    this.stage.setChapter(index, !this.motionEnabled);
-    this.audio.playChapterChime();
+    this.videoProgress = 0;
 
     const target = document.getElementById(this.chapters[index].id);
     target?.scrollIntoView({ behavior: this.motionEnabled ? 'smooth' : 'auto', block: 'start' });
+  }
+
+  scrollToConnect(): void {
+    this.activeChapterIndex = 7;
+    this.connectActive = true;
+    document.getElementById('story-connect')?.scrollIntoView({
+      behavior: this.motionEnabled ? 'smooth' : 'auto',
+      block: 'start'
+    });
   }
 
   handleChapterAction(chapter: StoryChapter): void {
@@ -254,7 +238,6 @@ export class StoryViewComponent implements OnInit, AfterViewInit, OnDestroy {
 
   onBreakthroughToggle(fast: boolean): void {
     this.breakthroughFast = fast;
-    this.stage.setBreakthroughFast(fast);
   }
 
   openWorkshop(filter: 'ALL' | ProjectProvenance = 'ALL'): void {
@@ -262,8 +245,8 @@ export class StoryViewComponent implements OnInit, AfterViewInit, OnDestroy {
     this.workshopOpen = true;
   }
 
-  onWorkshopProjectChanged(proj: StoryProjectCaseStudy): void {
-    this.stage.updateWorkshopLaptopTitle(proj.name, `${proj.provenanceLabel} · ${proj.period}`);
+  onWorkshopProjectChanged(_proj: StoryProjectCaseStudy): void {
+    // Kept for inline template quick-chip binding compatibility
   }
 
   openProfileSection(section: ProfileQuickSection): void {
@@ -278,11 +261,17 @@ export class StoryViewComponent implements OnInit, AfterViewInit, OnDestroy {
   toggleMotion(): void {
     this.motionEnabled = !this.motionEnabled;
     localStorage.setItem('hrp_story_motion', String(this.motionEnabled));
-    this.stage.setMotionEnabled(this.motionEnabled);
+    if (this.motionEnabled && this.manualPaused) {
+      this.manualPaused = false;
+    }
   }
 
   toggleAudio(): void {
-    this.audioEnabled = this.audio.toggle();
+    this.audioEnabled = !this.audioEnabled;
+  }
+
+  toggleVideoPlay(): void {
+    this.manualPaused = !this.manualPaused;
   }
 
   switchToRecruiter(): void {
@@ -293,23 +282,19 @@ export class StoryViewComponent implements OnInit, AfterViewInit, OnDestroy {
     this.modeChangeRequest.emit('pokemon');
   }
 
-  onStageClick(event: MouseEvent): void {
-    this.stage.handleCanvasClick(event.clientX, event.clientY);
-  }
-
-  @HostListener('mousemove', ['$event'])
-  onMouseMove(event: MouseEvent): void {
-    if (!this.motionEnabled) return;
-    const w = window.innerWidth || 1;
-    const h = window.innerHeight || 1;
-    this.stage.setPointer((event.clientX / w - 0.5) * 2, (event.clientY / h - 0.5) * 2);
+  onStageClick(): void {
+    this.handleChapterAction(this.activeChapter);
   }
 
   @HostListener('window:resize')
   onResize(): void {
-    if (!this.stageContainerRef) return;
-    const el = this.stageContainerRef.nativeElement;
-    this.stage.resize(el.clientWidth, el.clientHeight);
+    this.updateViewportMode();
+  }
+
+  private updateViewportMode(): void {
+    if (typeof window !== 'undefined') {
+      this.isMobileLayout = window.innerWidth < 1024;
+    }
   }
 
   @HostListener('window:keydown', ['$event'])
