@@ -1,0 +1,5 @@
+# Story Portfolio & Prompt Intent Rules
+
+- **Intent Decoding First (`/prompt-master`):** Silently extract all 9 dimensions (Task, Medium, Output, Constraints, Input, Context, Audience/Psychology, Success Criteria, Reference Anchors) on every request. When facts conflict across repository files, clarify upfront (`ask_question`) instead of guessing.
+- **Single Hero Cinema Discipline (`/contextual-story-portfolio`):** Never hide curated visuals on desktop/laptop (`lg:hidden`), and never split focus between primitive Three.js figurines and a separate animated card when cinema `.mp4` / illustrated loops exist. Use ONE cohesive focal stage (dual-buffer cross-faded `<video>` or GPU-composited motion) across all breakpoints (`320px` to `1440px+`) with left-scrim editorial legibility, `prefers-reduced-motion`, and synced muted-first audio controls.
+- **Character, Dev-Server & Binary Hygiene:** Lock a single Character Reference Sheet before generating chapter scenes. Always validate binary downloads (`file <path>`), check dev-server task logs if live QA shows stale DOM, and inspect rendered screenshots (`1440px` + `320px`) via `read_file` before claiming done.

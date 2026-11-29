@@ -1,542 +1,327 @@
-<!-- ═══════════════════════════════════════════════════════════════════════
-     CONTEXTUAL 3D LIFE JOURNEY PORTFOLIO
-     Chronicle: SRM Chennai (2017-21) ➔ Tata Comm (2021-24) ➔ Novamesh (2024-Now) ➔ IIM Kozhikode (2025-Now)
-     Interactive Three.js 3D Laptop Studio + Contextual 3D Illustrations + Deep Architecture Modals
-     ═══════════════════════════════════════════════════════════════════════ -->
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     HARSHAL — THE STORY OF A BUILDER
+     Cinematic 3D Interactive Story Portfolio (Chapters 00 – 07)
+     Full-Screen Open Background 3D Character + Contextual Architecture
+     Bottom-Right Sticky Google Flow Film Frame & Crisp 6-Col Narrative Cards
+     ═══════════════════════════════════════════════════════════════════════════ -->
 
-<div class="relative min-h-screen bg-[#06080e] text-white font-sans selection:bg-amber-500 selection:text-black overflow-x-hidden">
+<div class="story-shell relative min-h-screen bg-[#090B10] text-[#F4F2ED] font-sans overflow-x-clip">
 
-  <!-- Ambient lighting backdrop -->
-  <div class="fixed inset-0 pointer-events-none -z-10 overflow-hidden" aria-hidden="true">
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff03_1px,transparent_1px),linear-gradient(to_bottom,#ffffff03_1px,transparent_1px)] bg-[size:40px_40px]"></div>
-    <div class="absolute -top-32 left-1/4 w-[600px] h-[600px] bg-amber-500/10 rounded-full blur-[170px]"></div>
-    <div class="absolute top-[35%] right-[-10%] w-[650px] h-[650px] bg-cyan-glow/8 rounded-full blur-[180px]"></div>
-    <div class="absolute top-[65%] left-[-10%] w-[700px] h-[700px] bg-emerald-500/8 rounded-full blur-[180px]"></div>
+  <!-- Full-Screen Background 3D Interactive Stage (Upper-Right Open Sky) -->
+  <div
+    #stageContainer
+    id="story-bg-stage"
+    (click)="onStageClick($event)"
+    class="fixed inset-0 z-0 w-full h-full cursor-pointer">
+
+    <canvas
+      *ngIf="webglActive"
+      #stageCanvas
+      id="story-bg-canvas"
+      class="w-full h-full block"
+      [attr.aria-label]="'Interactive 3D character in ' + activeChapter.location">
+    </canvas>
+
+    <img
+      *ngIf="!webglActive"
+      [src]="activeChapter.fallbackImage"
+      [alt]="activeChapter.title"
+      class="w-full h-full object-cover opacity-55">
+
+    <!-- Left-biased atmospheric scrim so left narrative cards stay sharp while upper-right 3D character stays unobstructed -->
+    <div
+      class="absolute inset-0 pointer-events-none bg-gradient-to-r from-[#090B10]/85 via-[#090B10]/22 to-transparent">
+    </div>
   </div>
 
-  <!-- ═══════════════════════════════════════════════════════════════
-       SECTION 1: PROLOGUE & 3D INTERACTIVE LAPTOP COMMAND STUDIO
-       ═══════════════════════════════════════════════════════════════ -->
-  <section id="ch-prologue" class="relative min-h-[92vh] flex items-center pt-28 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-8 items-center w-full">
+  <!-- Persistent Recruiter & Story Navigation HUD -->
+  <app-story-nav-hud
+    [chapters]="chapters"
+    [activeChapter]="activeChapter"
+    [activeIndex]="activeChapterIndex"
+    [motionEnabled]="motionEnabled"
+    [audioEnabled]="audioEnabled"
+    (selectChapter)="selectChapter($event)"
+    (openProfileSection)="openProfileSection($event)"
+    (exploreProfile)="switchToRecruiter()"
+    (skipStory)="skipStory()"
+    (toggleMotion)="toggleMotion()"
+    (toggleAudio)="toggleAudio()">
+  </app-story-nav-hud>
 
-      <!-- Left Column: Story Editorial Narrative (7 Cols) -->
-      <div class="lg:col-span-7 space-y-6">
-        
-        <!-- Experience & Persona Badges -->
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 text-xs font-mono font-bold tracking-wider">
-            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-            <span>5+ YEARS OF PROFESSIONAL CLOUD JOURNEY</span>
+  <!-- Main Asymmetric Editorial + Open Background Character + Lower-Right Film Frame -->
+  <main class="relative z-10 pt-28 sm:pt-28 pb-32 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- ── LEFT COLUMN: Complete Natural-Height Narrative Chapters (6 Cols) ── -->
+      <div class="lg:col-span-6 space-y-12 sm:space-y-16">
+
+        <article
+          *ngFor="let ch of chapters; let i = index"
+          [id]="ch.id"
+          class="scroll-mt-28 sm:scroll-mt-28 rounded-2xl bg-[#0D1018] border border-[#F4F2ED]/12 p-5 sm:p-7 shadow-xl space-y-4 transition-colors"
+          [class.border-amber-500-active]="activeChapterIndex === i">
+
+          <!-- Chapter Tag & Period -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F4F2ED]/10">
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-400 font-mono text-[10.5px] font-bold tracking-wider">
+              {{ ch.eraTag }}
+            </span>
+            <span class="text-[11px] font-mono text-[#B6BCCB]">{{ ch.period }} · {{ ch.location }}</span>
           </div>
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-cyan-glow/30 bg-cyan-glow/10 text-cyan-glow text-xs font-mono">
-            <span>CHENNAI ➔ TATA COMM ➔ NOVAMESH ➔ IIMK</span>
+
+          <!-- Headline & Subtitle -->
+          <header class="space-y-1.5">
+            <h1 *ngIf="i === 0" class="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight leading-[1.15] text-[#F4F2ED]">
+              {{ ch.title }}
+            </h1>
+            <h2 *ngIf="i > 0" class="text-xl sm:text-2xl lg:text-[1.85rem] font-extrabold tracking-tight leading-[1.18] text-[#F4F2ED]">
+              {{ ch.title }}
+            </h2>
+            <p class="text-xs sm:text-sm font-mono text-amber-400">{{ ch.subtitle }}</p>
+          </header>
+
+          <!-- Narrative Copy & Positioning Quote -->
+          <p class="text-sm text-[#F4F2ED]/90 leading-relaxed max-w-[62ch]">
+            {{ ch.narrative }}
+          </p>
+
+          <blockquote class="pl-3.5 border-l-2 border-amber-400 text-xs sm:text-sm italic text-[#B6BCCB]">
+            "{{ ch.coreLine }}"
+          </blockquote>
+
+          <!-- Mobile / Tablet Inline Animated Flow Visual (< 1024px) -->
+          <div class="lg:hidden pt-1" (click)="handleChapterAction(ch)">
+            <app-animated-chapter-visual
+              [chapter]="ch"
+              [motionEnabled]="motionEnabled"
+              [breakthroughFast]="breakthroughFast"
+              [shouldLoadAnimation]="i === activeChapterIndex || (i - activeChapterIndex >= -1 && i - activeChapterIndex <= 1)"
+              (openPrimaryAction)="handleChapterAction(ch)"
+              (toggleBreakthrough)="onBreakthroughToggle(!breakthroughFast)">
+            </app-animated-chapter-visual>
           </div>
-        </div>
 
-        <!-- Main Title -->
-        <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-white leading-[1.1] tracking-tight">
-          A Life in Code:<br>
-          <span class="bg-gradient-to-r from-amber-400 via-yellow-300 to-orange-400 bg-clip-text text-transparent">From Chennai College to Cloud Leadership.</span>
-        </h1>
+          <!-- Earlier Complete 2×2 Progression Grid (Full Content Visible, Zero Dead Space) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[#111520] border border-[#F4F2ED]/10 space-y-1">
+              <div class="font-mono text-[10px] uppercase text-amber-400 font-bold">What Changed</div>
+              <p class="text-[#B6BCCB] leading-relaxed">{{ ch.whatChanged }}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#111520] border border-[#F4F2ED]/10 space-y-1">
+              <div class="font-mono text-[10px] uppercase text-amber-400 font-bold">What Was Learned</div>
+              <p class="text-[#B6BCCB] leading-relaxed">{{ ch.whatLearned }}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#111520] border border-[#F4F2ED]/10 space-y-1">
+              <div class="font-mono text-[10px] uppercase text-[#848B9D] font-bold">Challenge</div>
+              <p class="text-[#B6BCCB] leading-relaxed">{{ ch.challengeEncountered }}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#111520] border border-[#F4F2ED]/10 space-y-1">
+              <div class="font-mono text-[10px] uppercase text-emerald-400 font-bold">Capabilities Developed</div>
+              <p class="text-[#B6BCCB] leading-relaxed">{{ ch.capabilitiesDeveloped }}</p>
+            </div>
+          </div>
 
-        <!-- Contextual Story Lead -->
-        <p class="text-base sm:text-lg text-white/80 leading-relaxed font-normal max-w-2xl">
-          An authentic journey across four pivotal eras: arriving in Chennai after 12th standard at <strong>SRM (2017–2021)</strong>, architecting enterprise S3 storage at <strong>Tata Communications (2021–2024)</strong>, leading a squad of 5 on distributed hypervisors at <strong>Novamesh (2024–Present)</strong>, and synthesizing platform economics at <strong>IIM Kozhikode (2025–Present)</strong>.
-        </p>
+          <!-- Supporting Evidence Bullets -->
+          <div class="space-y-1.5">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-[#848B9D] font-bold">Verified Evidence</div>
+            <ul class="space-y-1 text-xs sm:text-sm text-[#F4F2ED]/90">
+              <li *ngFor="let ev of ch.evidencePoints" class="flex items-start gap-2">
+                <span class="text-amber-400 mt-0.5 flex-shrink-0">▸</span>
+                <span>{{ ev }}</span>
+              </li>
+            </ul>
+          </div>
 
-        <!-- Chronological Quick-Jump Bar -->
-        <div class="space-y-2 pt-1">
-          <div class="text-[11px] font-mono text-white/50 tracking-wider">CHRONOLOGICAL LIFE ACTS (CLICK TO JUMP):</div>
-          <div class="flex flex-wrap gap-2" role="tablist">
-            <button *ngFor="let act of acts; let i = index"
-                    (click)="selectAct(i)"
-                    class="px-3 py-1.5 rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer flex items-center gap-1.5"
-                    [ngClass]="activeActIndex === i
-                      ? 'bg-amber-500 text-black border-amber-500 shadow-md shadow-amber-500/25 scale-105'
-                      : 'bg-[#0e121e] text-white/70 border-white/10 hover:border-amber-500/40 hover:text-white'">
-              <span class="w-1.5 h-1.5 rounded-full" [ngClass]="activeActIndex === i ? 'bg-black' : 'bg-amber-400'"></span>
-              <span>{{ act.shortLabel }}</span>
+          <!-- Ch 03 Quick Breakthrough Toggle -->
+          <div *ngIf="ch.index === 3" class="p-3.5 rounded-xl bg-[#111520] border border-amber-500/35 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-mono text-amber-400 font-bold uppercase">Interactive Scheduler Simulation</div>
+              <div class="text-xs sm:text-sm font-bold text-[#F4F2ED]">
+                {{ breakthroughFast ? '~80 seconds (~92.59% Faster Execution)' : '~18 minutes (Baseline Bottleneck Queue)' }}
+              </div>
+            </div>
+            <button
+              type="button"
+              (click)="onBreakthroughToggle(!breakthroughFast)"
+              class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer"
+              [ngClass]="breakthroughFast ? 'bg-emerald-500 text-[#090B10]' : 'bg-amber-500 text-[#090B10]'">
+              {{ breakthroughFast ? 'Reset to ~18m Baseline' : 'Optimize Pipeline (~80s)' }}
             </button>
           </div>
-        </div>
 
-        <!-- Action CTAs -->
-        <div class="flex flex-wrap items-center gap-3 pt-3">
-          <a href="#act-0" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-mono font-bold text-xs sm:text-sm shadow-xl shadow-amber-500/20 transition-all flex items-center gap-2 cursor-pointer">
-            <span>START STORY EXPERIENCE ↓</span>
-          </a>
-
-          <button (click)="switchToRecruiter()" class="px-4 py-3 rounded-xl border border-cyan-glow/40 bg-cyan-glow/10 hover:bg-cyan-glow/20 text-cyan-glow font-mono text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer">
-            <span>RECRUITER DOSSIER 💼</span>
-          </button>
-
-          <button (click)="switchToPokemon()" class="px-4 py-3 rounded-xl border border-red-500/40 bg-red-500/10 hover:bg-red-500/20 text-red-400 font-mono text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer">
-            <span>POKÉDEX PRO ⚡</span>
-          </button>
-        </div>
-
-        <!-- Grounded Real Metrics Strip -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-white/10">
-          <div class="p-3.5 rounded-xl bg-[#0e1320] border border-white/10">
-            <div class="text-xs font-mono text-amber-400 font-bold">PROFESSIONAL</div>
-            <div class="text-xl sm:text-2xl font-black text-white mt-0.5">5+ Years</div>
-            <div class="text-[10px] text-white/50">Company Engineering</div>
+          <!-- Ch 04 Project Workshop Preview Chips -->
+          <div *ngIf="ch.index === 4" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              *ngFor="let p of projects.slice(0, 4)"
+              type="button"
+              (click)="onWorkshopProjectChanged(p); openWorkshop('ALL')"
+              class="p-2.5 rounded-lg bg-[#111520] border border-[#F4F2ED]/10 hover:border-amber-400 text-left transition-colors cursor-pointer">
+              <div class="text-[9.5px] font-mono text-amber-400 truncate">{{ p.provenanceLabel }}</div>
+              <div class="text-xs font-bold text-[#F4F2ED] truncate">{{ p.name }}</div>
+            </button>
           </div>
-          <div class="p-3.5 rounded-xl bg-[#0e1320] border border-white/10">
-            <div class="text-xs font-mono text-cyan-glow font-bold">SCHEDULER</div>
-            <div class="text-xl sm:text-2xl font-black text-white mt-0.5">92.6% Cut</div>
-            <div class="text-[10px] text-white/50">18m down to 80s</div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[#0e1320] border border-white/10">
-            <div class="text-xs font-mono text-emerald-400 font-bold">SQUAD LEAD</div>
-            <div class="text-xl sm:text-2xl font-black text-white mt-0.5">5 Engineers</div>
-            <div class="text-[10px] text-white/50">Acting Scrum Master</div>
-          </div>
-          <div class="p-3.5 rounded-xl bg-[#0e1320] border border-white/10">
-            <div class="text-xs font-mono text-purple-400 font-bold">CLOUD SLA</div>
-            <div class="text-xl sm:text-2xl font-black text-white mt-0.5">99.95%</div>
-            <div class="text-[10px] text-white/50">Multi-Hypervisors</div>
-          </div>
-        </div>
 
-      </div>
-
-      <!-- Right Column: Contextual Interactive 3D Laptop & Project Station (5 Cols) -->
-      <div class="lg:col-span-5 relative" #laptopContainer>
-        <div class="relative w-full aspect-square max-w-[480px] mx-auto rounded-3xl bg-gradient-to-b from-[#111628] to-[#0a0d16] border border-amber-500/30 p-3 shadow-2xl overflow-hidden group">
-          
-          <!-- Three.js Laptop Canvas -->
-          <canvas #laptopCanvas class="w-full h-full block rounded-2xl cursor-grab active:cursor-grabbing"></canvas>
-
-          <!-- 3D Station HUD Overlay -->
-          <div class="absolute top-4 left-4 right-4 flex items-center justify-between pointer-events-none text-[10px] font-mono text-white/70">
-            <div class="flex items-center gap-1.5 bg-black/70 px-2.5 py-1 rounded-full border border-white/10 backdrop-blur-md">
-              <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
-              <span class="text-amber-400 font-bold">3D COMMAND RIG</span>
+          <!-- Ch 05 MBA Concept Switcher -->
+          <div *ngIf="ch.index === 5" class="p-3.5 rounded-xl bg-[#111520] border border-[#F4F2ED]/12 space-y-2">
+            <div class="text-[10px] font-mono text-amber-400 font-bold uppercase">IIM Kozhikode Lenses Applied</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                *ngFor="let d of mbaDomains; let di = index"
+                type="button"
+                (click)="selectedMbaIndex = di"
+                class="px-2.5 py-1 rounded text-[10.5px] font-mono border transition-colors cursor-pointer"
+                [ngClass]="selectedMbaIndex === di
+                  ? 'bg-amber-500 text-[#090B10] border-amber-500 font-bold'
+                  : 'bg-[#090B10] text-[#B6BCCB] border-[#F4F2ED]/10 hover:border-amber-400/40'">
+                {{ d.name }}
+              </button>
             </div>
-            <span class="text-white/40">INTERACTIVE STUDIO</span>
+            <p class="text-xs text-[#F4F2ED]/85">{{ mbaDomains[selectedMbaIndex].focus }}</p>
           </div>
 
-          <!-- Bottom Switcher to toggle live project onto the 3D laptop -->
-          <div class="absolute bottom-4 left-4 right-4">
-            <div class="bg-black/85 backdrop-blur-md p-3 rounded-2xl border border-white/10 text-[11px] font-mono space-y-2">
-              <div class="flex items-center justify-between text-xs text-amber-400 font-bold">
-                <span>PROJECT DISPLAYED ON 3D SCREEN:</span>
-                <span class="text-[10px] text-white/50">LIVE TILT</span>
-              </div>
-              <div class="flex gap-1.5">
-                <button *ngFor="let proj of projects; let pIdx = index"
-                        (click)="selectProject(pIdx)"
-                        class="flex-1 py-1 px-1.5 rounded-lg text-[10px] font-bold border transition-all cursor-pointer text-center truncate"
-                        [ngClass]="activeProjectIndex === pIdx
-                          ? 'bg-amber-500 text-black border-amber-500 shadow-sm'
-                          : 'bg-white/5 text-white/70 border-white/10 hover:border-amber-400/40'">
-                  {{ proj.name.split(' ')[0] }}
-                </button>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       SECTION 2: THE 4 VISUAL CHAPTERS OF HARSHAL'S LIFE STORY
-       ═══════════════════════════════════════════════════════════════ -->
-  <section id="ch-journey" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-20">
-    
-    <div class="text-center space-y-3 max-w-3xl mx-auto">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-white/15 bg-white/5 text-xs font-mono text-white/70">
-        <span>CHRONOLOGICAL CHRONICLES · 2017 TO PRESENT</span>
-      </div>
-      <h2 class="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-        The Four Chapters of <span class="text-amber-400">Harshal's Journey</span>
-      </h2>
-      <p class="text-sm sm:text-base text-white/70 leading-relaxed font-mono">
-        Explore each stage with its contextual 3D illustrations, genuine life narrative, and real engineering achievements.
-      </p>
-    </div>
-
-    <!-- Chapter 1 to 4: In-Depth Rendered Chronological Story Cards -->
-    <div class="space-y-20">
-      
-      <div *ngFor="let act of acts; let idx = index"
-           [id]="'act-' + idx"
-           class="rounded-3xl bg-[#0c101c] border-2 border-white/10 hover:border-amber-500/40 transition-all duration-300 p-6 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden"
-           [class.border-amber-500-40]="activeActIndex === idx">
-        
-        <!-- Subtle internal glow based on era -->
-        <div class="absolute -top-20 -right-20 w-96 h-96 rounded-full blur-[120px] pointer-events-none"
-             [ngClass]="act.accentColor === 'cyan' ? 'bg-cyan-glow/10' : act.accentColor === 'energy' ? 'bg-energy/10' : act.accentColor === 'amber' ? 'bg-amber-500/10' : 'bg-emerald-500/10'"></div>
-
-        <!-- Top Chapter Header -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/10">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded bg-amber-500/20 border border-amber-500/40 text-amber-400 font-mono text-xs font-bold">
-                {{ act.actNumber }} · {{ act.badge }}
-              </span>
-              <span class="text-xs font-mono text-white/50">{{ act.period }}</span>
-            </div>
-            <h3 class="text-2xl sm:text-3xl font-black text-white mt-2">{{ act.title }}</h3>
-            <p class="text-xs sm:text-sm text-cyan-glow font-mono mt-1">{{ act.subtitle }}</p>
-          </div>
-
-          <div class="font-mono text-xs text-white/60 sm:text-right">
-            <div class="font-bold text-white">{{ act.organization }}</div>
-            <div class="text-[11px] text-white/40">{{ act.location }}</div>
-          </div>
-        </div>
-
-        <!-- Core Split: Contextual 3D Illustration + Narrative Content -->
-        <div class="grid lg:grid-cols-12 gap-8 items-center">
-          
-          <!-- Contextual 3D Illustration Panel (5 Cols) -->
-          <div class="lg:col-span-5 relative group">
-            <div class="aspect-[16/10] sm:aspect-[16/9] w-full rounded-2xl overflow-hidden border border-white/15 bg-[#151c2e] shadow-xl relative">
-              <img [src]="act.imagePath"
-                   [alt]="act.title"
-                   class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                   loading="lazy">
-              <!-- Gradient Overlay -->
-              <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
-              
-              <!-- Image Label -->
-              <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-[10px] font-mono text-white/80 pointer-events-none">
-                <span class="bg-black/70 px-2 py-0.5 rounded backdrop-blur-md border border-white/10">{{ act.badge }}</span>
-                <span class="text-amber-400 font-bold">3D SCENE</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Narrative and Highlights (7 Cols) -->
-          <div class="lg:col-span-7 space-y-5">
-            <p class="text-sm sm:text-base text-white/80 leading-relaxed font-normal">
-              {{ act.storyNarrative }}
-            </p>
-
-            <!-- Metrics Grid -->
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
-              <div *ngFor="let m of act.metrics"
-                   class="p-3.5 rounded-xl bg-[#07090e] border border-white/10 hover:border-amber-500/30 transition-all">
-                <div class="text-xl sm:text-2xl font-black text-amber-400">{{ m.value }}</div>
-                <div class="text-xs font-mono font-bold text-white mt-0.5">{{ m.label }}</div>
-                <div class="text-[10px] text-white/50 mt-0.5 leading-snug">{{ m.detail }}</div>
-              </div>
-            </div>
-
-            <!-- Bullet Highlights -->
-            <div class="space-y-2 pt-1">
-              <div class="text-[11px] font-mono font-bold text-white/50 uppercase">Key Milestones &amp; Responsibilities:</div>
-              <ul class="space-y-2 text-xs sm:text-sm text-white/80">
-                <li *ngFor="let h of act.highlights" class="flex items-start gap-2">
-                  <span class="text-amber-400 font-bold mt-0.5">▶</span>
-                  <span class="leading-relaxed">{{ h }}</span>
-                </li>
-              </ul>
-            </div>
-
-            <!-- Tags -->
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span *ngFor="let tag of act.tags"
-                    class="px-2.5 py-0.5 rounded bg-white/5 border border-white/10 text-white/70 text-[10px] font-mono">
+          <!-- Tags & Action Footer (Natural Height, Zero Trailing Void) -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#F4F2ED]/10">
+            <div class="flex flex-wrap gap-1.5">
+              <span *ngFor="let tag of ch.tags" class="px-2 py-0.5 rounded bg-[#111520] border border-[#F4F2ED]/10 text-[10px] font-mono text-[#B6BCCB]">
                 {{ tag }}
               </span>
             </div>
-          </div>
 
-        </div>
-
-        <!-- SPECIAL INTEGRATED WIDGET: Novamesh Saga Simulator (Inside Act III) -->
-        <div *ngIf="act.id === 'act-3-novamesh'"
-             class="mt-6 p-6 rounded-2xl bg-[#07090e] border border-amber-500/30 space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <div class="text-[10px] font-mono font-bold text-amber-400 tracking-wider">LIVE SYSTEM SIMULATOR</div>
-              <h4 class="text-base sm:text-lg font-black text-white mt-0.5">Novamesh Zero-Touch Order Fulfillment Saga</h4>
-              <p class="text-xs text-white/60 font-mono">Flowable BPMN + RabbitMQ Sagas across KVM, ESXi &amp; OLVM</p>
-            </div>
-            <div class="flex items-center gap-2">
-              <button (click)="simulatePipeline()"
-                      [disabled]="pipelineRunning"
-                      class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-black font-mono font-bold text-xs shadow transition-all cursor-pointer">
-                <span>{{ pipelineRunning ? 'SIMULATING...' : pipelineStep >= 0 ? 'RE-RUN FLOW' : 'RUN PIPELINE ▶' }}</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                *ngIf="ch.actionLabel"
+                type="button"
+                (click)="handleChapterAction(ch)"
+                class="max-w-full px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#090B10] font-mono text-[11px] font-bold transition-colors cursor-pointer text-center whitespace-normal break-words">
+                {{ ch.actionLabel }} →
               </button>
-              <button (click)="simulateSagaFailure()"
-                      class="px-3 py-2 rounded-xl border text-xs font-mono font-bold transition-all cursor-pointer"
-                      [ngClass]="pipelineRollback ? 'border-red-500 bg-red-500/20 text-red-300' : 'border-white/15 bg-white/5 text-white/70 hover:border-red-500/50 hover:text-red-400'">
-                <span>{{ pipelineRollback ? 'ROLLBACK ACTIVE ↺' : 'SIMULATE FAILURE ✕' }}</span>
+              <button
+                *ngIf="i < chapters.length - 1"
+                type="button"
+                (click)="selectChapter(i + 1)"
+                class="px-3 py-2 rounded-lg border border-[#F4F2ED]/15 hover:border-amber-400/50 text-[11px] font-mono text-[#B6BCCB] hover:text-white transition-colors cursor-pointer">
+                Next ↓
               </button>
             </div>
           </div>
+        </article>
 
-          <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-            <div *ngFor="let node of pipelineNodes; let idx = index"
-                 class="p-3 rounded-xl border transition-all duration-300"
-                 [ngClass]="pipelineRollback && pipelineStep === idx
-                   ? 'bg-red-950/40 border-red-500 text-red-200'
-                   : pipelineStep >= idx
-                     ? 'bg-amber-500/10 border-amber-500 text-white shadow-[0_0_12px_rgba(245,158,11,0.2)]'
-                     : 'bg-[#101422] border-white/10 text-white/50'">
-              <div class="flex items-center justify-between text-[10px] font-mono">
-                <span [ngClass]="pipelineStep >= idx ? 'text-amber-400 font-bold' : 'text-white/40'">
-                  {{ pipelineRollback && pipelineStep === idx ? 'COMPENSATION' : pipelineStep >= idx ? 'SUCCESS' : 'PENDING' }}
-                </span>
-                <span class="w-1.5 h-1.5 rounded-full"
-                      [ngClass]="pipelineRollback && pipelineStep === idx ? 'bg-red-500 animate-ping' : pipelineStep >= idx ? 'bg-amber-400' : 'bg-white/20'"></span>
+        <!-- Chapter 07 Epilogue & Direct Recruiter Connection Gateway -->
+        <section id="story-connect" class="scroll-mt-28 rounded-2xl bg-[#0D1018] border border-[#F4F2ED]/15 p-6 sm:p-8 space-y-6 shadow-2xl">
+          <div class="space-y-2 pb-5 border-b border-[#F4F2ED]/10">
+            <div class="text-xs font-mono text-amber-400 uppercase tracking-wider font-bold">
+              CHAPTER 07 · CONNECT &amp; EXPLORE
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#F4F2ED]">
+              Ready for High-Impact Technology &amp; Product Conversations
+            </h2>
+            <p class="text-sm text-[#B6BCCB] leading-relaxed">
+              Interested in Software &amp; Cloud Systems Engineering, Technical Product Management, Innovation, and Executive Leadership tracks.
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button
+                type="button"
+                (click)="downloadResume()"
+                class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#090B10] font-mono text-xs font-bold transition-colors cursor-pointer">
+                ATS Resume (PDF) ↓
+              </button>
+              <a href="https://linkedin.com/in/harshalraajpatnaik/" target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-2 rounded-lg border border-[#F4F2ED]/20 hover:border-amber-400 text-[#F4F2ED] font-mono text-xs transition-colors">
+                LinkedIn ↗
+              </a>
+              <a href="https://github.com/harshalraajpatnaik" target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-2 rounded-lg border border-[#F4F2ED]/20 hover:border-amber-400 text-[#F4F2ED] font-mono text-xs transition-colors">
+                GitHub ↗
+              </a>
+              <button
+                type="button"
+                (click)="switchToRecruiter()"
+                class="px-4 py-2 rounded-lg border border-sky-400/40 bg-sky-400/10 hover:bg-sky-400/20 text-sky-300 font-mono text-xs transition-colors cursor-pointer">
+                Explore My Profile ↗
+              </button>
+            </div>
+          </div>
+
+          <!-- Direct Contact Form -->
+          <div class="space-y-4">
+            <div class="text-xs font-mono text-[#B6BCCB]">
+              Email: <a href="mailto:harshalraajpatnaik@outlook.com" class="text-amber-400 hover:underline">harshalraajpatnaik&#64;outlook.com</a>
+            </div>
+
+            <div *ngIf="contactState === 'success'" class="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-mono space-y-2">
+              <div class="font-bold">Message transmitted successfully.</div>
+              <button type="button" (click)="resetContact()" class="underline text-[#F4F2ED] cursor-pointer">Send another message</button>
+            </div>
+
+            <div *ngIf="contactState === 'error'" class="p-4 rounded-xl bg-red-500/15 border border-red-500/35 text-red-300 text-xs font-mono space-y-2">
+              <div class="font-bold">Direct dispatch fallback triggered.</div>
+              <p>Reach Harshal directly at <a href="mailto:harshalraajpatnaik@outlook.com" class="underline text-amber-400">harshalraajpatnaik&#64;outlook.com</a>.</p>
+            </div>
+
+            <form *ngIf="contactState !== 'success'" (ngSubmit)="submitContact()" class="space-y-3 font-mono text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" [(ngModel)]="contactName" name="contactName" required placeholder="Your Name / Organization"
+                       class="px-3.5 py-2.5 rounded-lg bg-[#111520] border border-[#F4F2ED]/15 focus:border-amber-400 outline-none text-[#F4F2ED]">
+                <input type="email" [(ngModel)]="contactEmail" name="contactEmail" required placeholder="Work Email"
+                       class="px-3.5 py-2.5 rounded-lg bg-[#111520] border border-[#F4F2ED]/15 focus:border-amber-400 outline-none text-[#F4F2ED]">
               </div>
-              <div class="text-xs font-bold mt-1 text-white">{{ node.name }}</div>
-              <div class="text-[10px] mt-0.5 opacity-70 leading-relaxed font-mono">{{ node.detail }}</div>
-            </div>
+              <textarea [(ngModel)]="contactMessage" name="contactMessage" required rows="3" placeholder="Opportunity, architecture discussion, or role overview..."
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-[#111520] border border-[#F4F2ED]/15 focus:border-amber-400 outline-none text-[#F4F2ED] resize-none"></textarea>
+              <button type="submit" [disabled]="contactState === 'loading' || !contactName || !contactEmail || !contactMessage"
+                      class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-[#090B10] font-bold transition-colors cursor-pointer">
+                {{ contactState === 'loading' ? 'Sending...' : 'Send Message →' }}
+              </button>
+            </form>
           </div>
-          
-          <div class="text-[11px] font-mono text-white/50 pt-2 border-t border-white/10">
-            <span class="text-amber-400 font-bold">Result:</span> Slashed provisioning lead time by <strong>85% (from 4 hours to &lt;35 minutes)</strong> with automated compensation sagas.
-          </div>
+        </section>
+
+      </div>
+
+      <!-- ── RIGHT COLUMN: Lower-Right Sticky Google Flow Film Frame (Desktop >= 1024px) ── -->
+      <!-- Docked near viewport bottom so the upper-right sky reveals the sculpted 3D background character unobstructed -->
+      <aside class="hidden lg:block lg:col-span-5 lg:col-start-8 lg:sticky lg:top-[calc(100vh-365px)]">
+
+        <!-- Synchronized Google Flow Character-in-Action Film Frame -->
+        <div (click)="handleChapterAction(activeChapter)" class="cursor-pointer">
+          <app-animated-chapter-visual
+            [chapter]="activeChapter"
+            [motionEnabled]="motionEnabled"
+            [breakthroughFast]="breakthroughFast"
+            [shouldLoadAnimation]="true"
+            (openPrimaryAction)="handleChapterAction(activeChapter)"
+            (toggleBreakthrough)="onBreakthroughToggle(!breakthroughFast)">
+          </app-animated-chapter-visual>
         </div>
 
-      </div>
+      </aside>
 
     </div>
+  </main>
 
-  </section>
+  <!-- Recruiter Quick-Access Dossier Drawer (All 8 Required Sections inside Story Mode) -->
+  <app-profile-quick-drawer
+    [open]="profileDrawerOpen"
+    [activeSection]="profileDrawerSection"
+    (close)="profileDrawerOpen = false"
+    (openFullRecruiterMode)="switchToRecruiter()">
+  </app-profile-quick-drawer>
 
-  <!-- ═══════════════════════════════════════════════════════════════
-       SECTION 3: THREE FLAGSHIP VENTURE PROJECTS (TECH × MBA)
-       ═══════════════════════════════════════════════════════════════ -->
-  <section class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-10">
-    <div class="text-center space-y-3 max-w-3xl mx-auto">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-400 text-xs font-mono font-bold">
-        <span>EXECUTIVE VENTURE ARCHITECTURE</span>
-      </div>
-      <h3 class="text-3xl sm:text-4xl font-black text-white">Three Flagship Capstone Platforms</h3>
-      <p class="text-xs sm:text-sm text-white/60 font-mono">
-        All projects feature full architecture details with expandable deep-dive modals so zero information is missed.
-      </p>
-    </div>
+  <!-- Chapter 03 Breakthrough Case Study Dialog -->
+  <app-breakthrough-case-study
+    [open]="breakthroughOpen"
+    [optimized]="breakthroughFast"
+    (optimizedChange)="onBreakthroughToggle($event)"
+    (close)="breakthroughOpen = false">
+  </app-breakthrough-case-study>
 
-    <!-- 3 Project Cards with Expand Architecture Button -->
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      
-      <div *ngFor="let proj of projects"
-           class="p-6 sm:p-7 rounded-3xl bg-[#0e1322] border border-white/10 hover:border-amber-400/50 transition-all flex flex-col justify-between space-y-5 group">
-        
-        <div class="space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono px-2.5 py-1 rounded bg-white/5 border border-white/15 text-white/70">{{ proj.category }}</span>
-            <span class="text-[11px] font-mono font-bold" [style.color]="proj.color">{{ proj.badge }}</span>
-          </div>
-
-          <div>
-            <h4 class="text-xl sm:text-2xl font-black text-white group-hover:text-amber-400 transition-colors">{{ proj.name }}</h4>
-            <p class="text-xs text-white/70 mt-2 leading-relaxed">{{ proj.tagline }}</p>
-          </div>
-
-          <!-- Metrics Highlights -->
-          <div class="grid grid-cols-2 gap-2 pt-2">
-            <div *ngFor="let m of proj.metrics" class="p-2.5 rounded-xl bg-[#07090e] border border-white/10">
-              <div class="text-xs font-mono font-bold text-amber-400">{{ m.value }}</div>
-              <div class="text-[10px] text-white/50 mt-0.5">{{ m.label }}</div>
-            </div>
-          </div>
-
-          <!-- Tags -->
-          <div class="flex flex-wrap gap-1.5 pt-2">
-            <span *ngFor="let t of proj.tags.slice(0, 4)" class="px-2 py-0.5 rounded bg-white/5 text-[10px] font-mono text-white/60">
-              {{ t }}
-            </span>
-          </div>
-        </div>
-
-        <!-- Buttons: Expand Details Modal + GitHub -->
-        <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-2">
-          <button (click)="openProjectModal(proj)"
-                  class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-mono font-bold text-xs transition-all cursor-pointer flex items-center gap-1.5">
-            <span>EXPAND DETAILS 🔍</span>
-          </button>
-
-          <a [href]="proj.githubUrl" target="_blank" rel="noopener noreferrer"
-             class="px-3 py-2 rounded-xl border border-white/20 hover:border-white/40 text-white/80 hover:text-white font-mono text-xs transition-all flex items-center gap-1">
-            <span>GITHUB</span>
-            <span>↗</span>
-          </a>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       MODAL: FULL PROJECT DEEP-DIVE & ARCHITECTURE
-       ═══════════════════════════════════════════════════════════════ -->
-  <div *ngIf="selectedProjectModal"
-       class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-xl animate-in fade-in duration-200"
-       role="dialog" aria-modal="true" [attr.aria-label]="selectedProjectModal.name">
-    
-    <div class="relative w-full max-w-3xl rounded-3xl bg-[#0c101c] border-2 border-amber-500/50 p-6 sm:p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto">
-      
-      <!-- Modal Header -->
-      <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded bg-amber-500/20 text-amber-400 border border-amber-500/40 text-xs font-mono font-bold">
-              {{ selectedProjectModal.category }}
-            </span>
-            <span class="text-xs font-mono text-white/50">{{ selectedProjectModal.badge }}</span>
-          </div>
-          <h3 class="text-2xl sm:text-3xl font-black text-white mt-2">{{ selectedProjectModal.name }}</h3>
-          <p class="text-xs sm:text-sm text-cyan-glow font-mono mt-1">{{ selectedProjectModal.tagline }}</p>
-        </div>
-
-        <button (click)="closeProjectModal()"
-                class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white font-bold flex items-center justify-center transition-all cursor-pointer">
-          ✕
-        </button>
-      </div>
-
-      <!-- Overview -->
-      <div class="space-y-2">
-        <h4 class="text-xs font-mono font-bold text-white/50 uppercase">Project Description &amp; Problem Solved</h4>
-        <p class="text-sm text-white/85 leading-relaxed">{{ selectedProjectModal.description }}</p>
-      </div>
-
-      <!-- Business Impact -->
-      <div class="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 space-y-1.5">
-        <div class="text-xs font-mono font-bold text-amber-400 uppercase">Strategic &amp; Business Value (Tech × MBA)</div>
-        <p class="text-xs sm:text-sm text-white/90 leading-relaxed">{{ selectedProjectModal.businessImpact }}</p>
-      </div>
-
-      <!-- Technical Architecture Highlights -->
-      <div class="space-y-2.5">
-        <h4 class="text-xs font-mono font-bold text-white/50 uppercase">Technical Systems Architecture</h4>
-        <ul class="space-y-2 text-xs sm:text-sm text-white/80">
-          <li *ngFor="let arch of selectedProjectModal.technicalArchitecture" class="flex items-start gap-2">
-            <span class="text-amber-400 font-bold mt-0.5">▶</span>
-            <span class="leading-relaxed">{{ arch }}</span>
-          </li>
-        </ul>
-      </div>
-
-      <!-- Metrics -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-        <div *ngFor="let m of selectedProjectModal.metrics" class="p-3.5 rounded-xl bg-[#07090e] border border-white/10">
-          <div class="text-xs font-mono font-bold text-amber-400">{{ m.value }}</div>
-          <div class="text-[10px] text-white/50 mt-0.5">{{ m.label }}</div>
-        </div>
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-        <a [href]="selectedProjectModal.githubUrl" target="_blank" rel="noopener noreferrer"
-           class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-mono font-bold text-xs transition-all flex items-center gap-2">
-          <span>VIEW GITHUB REPOSITORY</span>
-          <span>↗</span>
-        </a>
-        <button (click)="closeProjectModal()" class="px-4 py-2.5 rounded-xl border border-white/20 text-white/70 hover:text-white font-mono text-xs cursor-pointer">
-          Close Window
-        </button>
-      </div>
-
-    </div>
-  </div>
-
-  <!-- ═══════════════════════════════════════════════════════════════
-       SECTION 4: DIRECT RECRUITER GATEWAY & CONTACT
-       ═══════════════════════════════════════════════════════════════ -->
-  <section id="ch-connect" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto space-y-12">
-    <div class="text-center space-y-4">
-      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 text-amber-400 text-xs font-mono font-bold">
-        <span>LET'S CONNECT</span>
-      </div>
-      <h3 class="text-3xl sm:text-4xl font-black text-white">Let's Build Resilient Systems Together</h3>
-      <p class="text-sm text-white/70 font-mono max-w-xl mx-auto">
-        Available for Principal Engineering, Lead Cloud Architecture, and Technical Product Management roles.
-      </p>
-
-      <!-- Action Buttons -->
-      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
-        <button (click)="downloadResume()" class="px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-black font-mono font-bold text-xs sm:text-sm shadow-xl shadow-amber-500/20 transition-all flex items-center gap-2 cursor-pointer">
-          <span>📄 DOWNLOAD ATS RESUME (PDF)</span>
-          <span>↓</span>
-        </button>
-        <button (click)="switchToRecruiter()" class="px-5 py-3 rounded-xl border border-cyan-glow/50 bg-cyan-glow/15 hover:bg-cyan-glow/25 text-cyan-glow font-mono font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer">
-          <span>VIEW RECRUITER DOSSIER 💼</span>
-        </button>
-      </div>
-    </div>
-
-    <!-- Contact Form Box -->
-    <div class="rounded-3xl bg-[#0c101c] border border-white/10 p-6 sm:p-8 space-y-6">
-      <div class="flex items-center justify-between pb-4 border-b border-white/10">
-        <div class="font-bold text-white text-base">Direct Transmission Gateway</div>
-        <div class="text-xs font-mono text-cyan-glow">Dispatches to Harshal's Inbox</div>
-      </div>
-
-      <!-- Success Notification -->
-      <div *ngIf="contactState === 'success'" class="p-4 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-mono space-y-2">
-        <div class="font-bold">Transmission received successfully!</div>
-        <div>Thank you for reaching out. Harshal will review your message and respond shortly.</div>
-        <button (click)="resetContact()" class="mt-2 text-xs underline cursor-pointer text-white">Send another message</button>
-      </div>
-
-      <!-- Error Notification -->
-      <div *ngIf="contactState === 'error'" class="p-4 rounded-xl bg-red-500/20 border border-red-500/40 text-red-300 text-xs font-mono space-y-2">
-        <div class="font-bold">Transmission issue detected</div>
-        <div>Recorded safely in telemetry. You can reach Harshal directly at <strong>harshalraajpatnaik&#64;outlook.com</strong>.</div>
-      </div>
-
-      <!-- Form Inputs -->
-      <form *ngIf="contactState !== 'success'" (ngSubmit)="submitContact()" class="space-y-4 font-mono text-xs">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="space-y-1.5">
-            <label for="c-name" class="text-white/60">YOUR NAME / RECRUITER</label>
-            <input id="c-name" type="text" [(ngModel)]="contactName" name="contactName" required placeholder="e.g. Sarah Jenkins (Engineering Leader)"
-                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#07090e] border border-white/15 focus:border-amber-400 outline-none text-white text-xs transition-colors">
-          </div>
-          <div class="space-y-1.5">
-            <label for="c-email" class="text-white/60">WORK EMAIL</label>
-            <input id="c-email" type="email" [(ngModel)]="contactEmail" name="contactEmail" required placeholder="sarah@company.com"
-                   class="w-full px-3.5 py-2.5 rounded-xl bg-[#07090e] border border-white/15 focus:border-amber-400 outline-none text-white text-xs transition-colors">
-          </div>
-        </div>
-
-        <div class="space-y-1.5">
-          <label for="c-message" class="text-white/60">ROLE OVERVIEW / OPPORTUNITY</label>
-          <textarea id="c-message" [(ngModel)]="contactMessage" name="contactMessage" required rows="4" placeholder="Hi Harshal, we loved your distributed cloud experience across Tata Comm &amp; Novamesh..."
-                    class="w-full px-3.5 py-2.5 rounded-xl bg-[#07090e] border border-white/15 focus:border-amber-400 outline-none text-white text-xs transition-colors resize-none"></textarea>
-        </div>
-
-        <button type="submit"
-                [disabled]="contactState === 'loading' || !contactName || !contactEmail || !contactMessage"
-                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-black font-bold tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-amber-500/20">
-          <span>{{ contactState === 'loading' ? 'DISPATCHING...' : 'DISPATCH MESSAGE ➔' }}</span>
-        </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- Global Story Mode Footer -->
-  <footer class="py-12 px-6 border-t border-amber-500/20 bg-[#05070a] text-xs font-mono text-white/50">
-    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5">
-        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse"></span>
-        <span class="text-white font-bold">HARSHAL RAAJ PATNAIK · INTERACTIVE 3D LIFE CHRONICLES</span>
-      </div>
-      <div class="flex flex-wrap items-center gap-4 text-[11px]">
-        <span>5+ YEARS PROFESSIONAL JOURNEY · TECH × MBA</span>
-        <span>•</span>
-        <a href="assets/Harshal_Raaj_Patnaik_Resume.pdf" download="Harshal_Raaj_Patnaik_Resume.pdf" target="_blank" rel="noopener noreferrer" class="hover:text-amber-400 transition-colors">ATS RESUME (PDF) ↗</a>
-        <span>•</span>
-        <button (click)="switchToRecruiter()" class="hover:text-cyan-glow transition-colors cursor-pointer bg-transparent border-0 text-inherit p-0 font-inherit">RECRUITER DOSSIER ↗</button>
-        <span>•</span>
-        <button (click)="switchToPokemon()" class="hover:text-red-400 transition-colors cursor-pointer bg-transparent border-0 text-inherit p-0 font-inherit">POKÉDEX PRO ↗</button>
-      </div>
-    </div>
-  </footer>
+  <!-- Chapter 04 Project Workshop Case Study Workspace -->
+  <app-workshop-drawer
+    [open]="workshopOpen"
+    [initialFilter]="workshopFilter"
+    (close)="workshopOpen = false"
+    (projectChanged)="onWorkshopProjectChanged($event)">
+  </app-workshop-drawer>
 
 </div>

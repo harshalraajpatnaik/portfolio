@@ -194,7 +194,7 @@ export type PortfolioMode = 'pokemon' | 'recruiter' | 'story';
                   </svg>
                 </h2>
                 <p class="text-xs sm:text-[13px] text-white/70 mt-2 leading-relaxed">
-                  A 5-chapter scrollytelling journey through Harshal's career — built to connect with people and remembered by recruiters:
+                  An 8-chapter interactive architectural short film chronicling Harshal's evolution from systems builder to Tech × Business strategist:
                 </p>
               </div>
 
@@ -203,19 +203,19 @@ export type PortfolioMode = 'pokemon' | 'recruiter' | 'story';
                 <li class="flex items-start gap-2">
                   <!-- Arrow right SVG -->
                   <svg class="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-                  <span>Interactive Three.js 3D spatial constellation &amp; particle mesh</span>
+                  <span>Consistent stylized 3D character &amp; chapter film from loader</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <svg class="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-                  <span>Authentic 4-Act Life Journey (SRM ➔ Tata Comm ➔ Novamesh ➔ IIMK)</span>
+                  <span>Chapters 00–07: SRM Chennai ➔ Tata Comm ➔ Novamesh ➔ IIM Kozhikode</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <svg class="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-                  <span>Flowable BPMN Saga pipeline simulator with rollback toggle</span>
+                  <span>Interactive ~18m → ~80s (~92.59%) scheduler breakthrough &amp; project laptop</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <svg class="w-3.5 h-3.5 mt-0.5 flex-shrink-0 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
-                  <span>5+ years true corporate scale, 92.6% latency cut &amp; 3 capstones</span>
+                  <span>Persistent recruiter dossier, ATS resume &amp; full semantic accessibility</span>
                 </li>
               </ul>
             </div>

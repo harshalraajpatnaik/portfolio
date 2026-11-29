@@ -50,7 +50,7 @@ export class AppComponent implements OnInit {
   portalShown = false;
   pokeballIntroShown = true;
   recruiterLoaderShown = true;
-  storyLoaderShown = true;
+  storyLoaderShown = false;
 
   profile: ProfileResponse | null = null;
   projects: ProjectCard[] = [];
@@ -150,6 +150,11 @@ export class AppComponent implements OnInit {
 
   onStoryLoaderCompleted(): void {
     this.storyLoaderShown = true;
+  }
+
+  onStoryExploreProfile(): void {
+    this.storyLoaderShown = true;
+    this.onModeChanged('recruiter');
   }
 
   openSwaggerModal(): void {

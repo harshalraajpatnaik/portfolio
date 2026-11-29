@@ -1,40 +1,21 @@
-// ── Story View SCSS ──────────────────────────────────────────────────────────
-// Clean GPU-composited styling adhering to /motion-and-3d and /modern-web-guidance
-// ─────────────────────────────────────────────────────────────────────────────
-
 :host {
   display: block;
-  background-color: #06080e;
-  color: #ffffff;
+  background-color: #090b10;
+  color: #f4f2ed;
+}
+
+.story-shell {
+  min-height: 100vh;
+}
+
+.border-amber-500-active {
+  border-color: rgba(245, 158, 11, 0.45);
 }
 
 canvas {
-  touch-action: none;
+  touch-action: pan-y;
 }
 
-// ── Smooth 3D Transform Transitions ──────────────────────────────────────────
-.transition-transform-gpu {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
-}
-
-// ── Custom Scrollbar for Project Modals ───────────────────────────────────────
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #080b14;
-}
-::-webkit-scrollbar-thumb {
-  background: #232d42;
-  border-radius: 9999px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #f59e0b;
-}
-
-// ── Motion Accessibility Fallback ────────────────────────────────────────────
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

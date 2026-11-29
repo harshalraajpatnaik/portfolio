@@ -16,10 +16,11 @@
   (completed)="onRecruiterLoaderCompleted()">
 </app-recruiter-loader>
 
-<!-- Loader 3: Editorial Chapter Curtain Loader (When Story mode is chosen) -->
+<!-- Loader 3: Animated Chapter 00 Horizon Sequence (When Story mode is chosen) -->
 <app-story-loader
   *ngIf="portalShown && currentMode === 'story' && !storyLoaderShown"
-  (completed)="onStoryLoaderCompleted()">
+  (completed)="onStoryLoaderCompleted()"
+  (exploreProfileRequested)="onStoryExploreProfile()">
 </app-story-loader>
 
 <!-- Main Unified Portfolio Layout Container (Shown after interface selection and loader completion) -->

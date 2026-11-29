@@ -1,0 +1,65 @@
+.horizon-sun {
+  position: absolute;
+  left: 50%;
+  top: 36%;
+  width: min(56vw, 480px);
+  height: min(56vw, 480px);
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.22) 0%, transparent 72%);
+}
+
+.horizon-floor {
+  position: absolute;
+  inset: 38% 0 0 0;
+  background: linear-gradient(180deg, rgba(17, 21, 32, 0.4) 0%, #090b10 85%);
+}
+
+.pathway-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.9;
+}
+
+.pathway-beam {
+  transform-origin: 50% 38%;
+  animation: pathLift 2.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.step-line { opacity: 0; animation: stepFade 0.5s ease forwards; }
+.step-1 { animation-delay: 0.25s; }
+.step-2 { animation-delay: 0.45s; }
+.step-3 { animation-delay: 0.65s; }
+.step-4 { animation-delay: 0.85s; }
+
+.walker-silhouette {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  transform: translate(-50%, -45%) scale(0.72);
+  animation: walkerAdvance 2.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.walker-silhouette:not(.static-mode) .leg-left { transform-origin: 28px 62px; animation: strideA 0.75s ease-in-out infinite alternate; }
+.walker-silhouette:not(.static-mode) .leg-right { transform-origin: 36px 62px; animation: strideB 0.75s ease-in-out infinite alternate; }
+.walker-silhouette:not(.static-mode) .arm-left { transform-origin: 22px 34px; animation: strideB 0.75s ease-in-out infinite alternate; }
+.walker-silhouette:not(.static-mode) .arm-right { transform-origin: 42px 34px; animation: strideA 0.75s ease-in-out infinite alternate; }
+
+.opening-line-1 { opacity: 0; animation: revealUp 0.6s ease 0.15s forwards; }
+.opening-line-2 { opacity: 0; animation: revealUp 0.6s ease 0.4s forwards; }
+.opening-line-3 { opacity: 0; animation: revealUp 0.6s ease 0.65s forwards; }
+
+@keyframes pathLift { from { opacity: 0; transform: scaleY(0.45); } to { opacity: 1; transform: scaleY(1); } }
+@keyframes stepFade { to { opacity: 1; } }
+@keyframes walkerAdvance { from { opacity: 0; transform: translate(-50%, -62%) scale(0.55); } to { opacity: 1; transform: translate(-50%, -32%) scale(0.95); } }
+@keyframes strideA { from { transform: rotate(-12deg); } to { transform: rotate(12deg); } }
+@keyframes strideB { from { transform: rotate(12deg); } to { transform: rotate(-12deg); } }
+@keyframes revealUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pathway-beam, .step-line, .walker-silhouette, .opening-line-1, .opening-line-2, .opening-line-3 {
+    animation: none !important; opacity: 1 !important; transform: none !important;
+  }
+}

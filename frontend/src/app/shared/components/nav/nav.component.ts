@@ -350,9 +350,11 @@ export class NavComponent implements OnInit, OnDestroy {
   ];
 
   storyNavLinks = [
-    { href: '#ch-prologue', label: 'Prologue',     num: '00' },
-    { href: '#ch-journey',  label: 'Life Journey', num: '01' },
-    { href: '#ch-connect',  label: 'Connect',      num: '02' },
+    { href: '#ch-00',          label: 'Beginning',  num: '00' },
+    { href: '#ch-02',          label: 'Cloud',      num: '02' },
+    { href: '#ch-04',          label: 'Workshop',   num: '04' },
+    { href: '#ch-05',          label: 'IIMK MBA',   num: '05' },
+    { href: '#story-connect',  label: 'Connect',    num: '07' },
   ];
 
   constructor(
