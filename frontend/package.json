@@ -1,6 +1,8 @@
 {
   "name": "frontend",
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "homepage": "https://harshalraajpatnaik.pages.dev/",
+  "description": "Harshal Raaj Patnaik — Interactive 3-Mode Cloud Engineering & Strategy Portfolio",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
