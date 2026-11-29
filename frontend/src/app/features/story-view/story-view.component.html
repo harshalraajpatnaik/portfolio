@@ -1,0 +1,396 @@
+<!-- ═══════════════════════════════════════════════════════════════════════════
+     HARSHAL — THE STORY OF A BUILDER
+     Cinematic Interactive Story Portfolio (Chapters 00 – 07)
+     Dual-Buffer Smooth MP4 Cinema Stage (With Sound) + Compact Director HUD
+     ═══════════════════════════════════════════════════════════════════════════ -->
+
+<div class="story-shell relative min-h-screen bg-[#090B10] text-[#F4F2ED] font-sans overflow-x-clip">
+
+  <!-- Full-Screen Dual-Buffer Smooth Cross-Fade MP4 Cinema Stage (Desktop >= 1024px) -->
+  <app-cinema-video-stage
+    *ngIf="!isMobileLayout"
+    [chapters]="chapters"
+    [activeIndex]="activeChapterIndex"
+    [motionEnabled]="motionEnabled"
+    [audioEnabled]="audioEnabled"
+    [manualPaused]="manualPaused"
+    [duckAudio]="profileDrawerOpen || breakthroughOpen || workshopOpen"
+    (stageClicked)="onStageClick()"
+    (progressChange)="videoProgress = $event"
+    (playingChange)="videoPlaying = $event"
+    (audioAutoplayBlocked)="audioEnabled = false">
+  </app-cinema-video-stage>
+
+  <!-- Persistent Recruiter & Story Navigation HUD -->
+  <app-story-nav-hud
+    [chapters]="chapters"
+    [activeChapter]="activeChapter"
+    [activeIndex]="activeChapterIndex"
+    [isConnectActive]="connectActive"
+    [motionEnabled]="motionEnabled"
+    [audioEnabled]="audioEnabled"
+    (selectChapter)="selectChapter($event)"
+    (selectConnect)="scrollToConnect()"
+    (openProfileSection)="openProfileSection($event)"
+    (exploreProfile)="switchToRecruiter()"
+    (skipStory)="skipStory()"
+    (toggleMotion)="toggleMotion()"
+    (toggleAudio)="toggleAudio()">
+  </app-story-nav-hud>
+
+  <!-- Main Asymmetric Editorial + Open Background Character + Lower-Right Film Frame -->
+  <main class="relative z-10 pt-28 sm:pt-28 pb-32 px-3 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- ── LEFT COLUMN: Complete Natural-Height Narrative Chapters (6 Cols capped at 540px for open right cinema stage) ── -->
+      <div class="lg:col-span-6 lg:max-w-[540px] space-y-12 sm:space-y-16">
+
+        <article
+          *ngFor="let ch of chapters; let i = index"
+          [id]="ch.id"
+          class="scroll-mt-28 sm:scroll-mt-28 rounded-2xl bg-[#0D1018]/90 backdrop-blur-md border border-[#F4F2ED]/14 p-5 sm:p-6 shadow-2xl space-y-3.5 transition-colors"
+          [class.border-amber-500-active]="activeChapterIndex === i">
+
+          <!-- Chapter Tag & Period -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F4F2ED]/10">
+            <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 border border-amber-500/35 text-amber-400 font-mono text-[10.5px] font-bold tracking-wider">
+              {{ ch.eraTag }}
+            </span>
+            <span class="text-[11px] font-mono text-[#B6BCCB]">{{ ch.period }} · {{ ch.location }}</span>
+          </div>
+
+          <!-- Headline & Subtitle -->
+          <header class="space-y-1.5">
+            <h1 *ngIf="i === 0" class="text-2xl sm:text-3xl lg:text-[2.25rem] font-extrabold tracking-tight leading-[1.15] text-[#F4F2ED]">
+              {{ ch.title }}
+            </h1>
+            <h2 *ngIf="i > 0" class="text-xl sm:text-2xl lg:text-[1.85rem] font-extrabold tracking-tight leading-[1.18] text-[#F4F2ED]">
+              {{ ch.title }}
+            </h2>
+            <p class="text-xs sm:text-sm font-mono text-amber-400">{{ ch.subtitle }}</p>
+          </header>
+
+          <!-- Narrative Copy & Positioning Quote -->
+          <p class="text-sm text-[#F4F2ED]/90 leading-relaxed max-w-[62ch]">
+            {{ ch.narrative }}
+          </p>
+
+          <blockquote class="pl-3.5 border-l-2 border-amber-400 text-xs sm:text-sm italic text-[#B6BCCB]">
+            "{{ ch.coreLine }}"
+          </blockquote>
+
+          <!-- Mobile / Tablet Inline Animated MP4 Player (< 1024px) -->
+          <div class="lg:hidden pt-1" (click)="handleChapterAction(ch)">
+            <app-animated-chapter-visual
+              [chapter]="ch"
+              [motionEnabled]="motionEnabled"
+              [breakthroughFast]="breakthroughFast"
+              [shouldLoadAnimation]="isMobileLayout && (i === activeChapterIndex || (i - activeChapterIndex >= -1 && i - activeChapterIndex <= 1))"
+              [isActiveChapter]="i === activeChapterIndex"
+              [audioEnabled]="audioEnabled"
+              (openPrimaryAction)="handleChapterAction(ch)"
+              (toggleBreakthrough)="onBreakthroughToggle(!breakthroughFast)">
+            </app-animated-chapter-visual>
+          </div>
+
+          <!-- Earlier Complete 2×2 Progression Grid (Full Content Visible, Zero Dead Space) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-xl bg-[#111520] border border-[#F4F2ED]/10 space-y-1">
+              <div class="font-mono text-[10px] uppercase text-amber-400 font-bold">What Changed</div>
+              <p class="text-[#B6BCCB] leading-relaxed">{{ ch.whatChanged }}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#111520] border border-[#F4F2ED]/10 space-y-1">
+              <div class="font-mono text-[10px] uppercase text-amber-400 font-bold">What Was Learned</div>
+              <p class="text-[#B6BCCB] leading-relaxed">{{ ch.whatLearned }}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#111520] border border-[#F4F2ED]/10 space-y-1">
+              <div class="font-mono text-[10px] uppercase text-[#848B9D] font-bold">Challenge</div>
+              <p class="text-[#B6BCCB] leading-relaxed">{{ ch.challengeEncountered }}</p>
+            </div>
+            <div class="p-3 rounded-xl bg-[#111520] border border-[#F4F2ED]/10 space-y-1">
+              <div class="font-mono text-[10px] uppercase text-emerald-400 font-bold">Capabilities Developed</div>
+              <p class="text-[#B6BCCB] leading-relaxed">{{ ch.capabilitiesDeveloped }}</p>
+            </div>
+          </div>
+
+          <!-- Supporting Evidence Bullets -->
+          <div class="space-y-1.5">
+            <div class="text-[10px] font-mono uppercase tracking-wider text-[#848B9D] font-bold">Verified Evidence</div>
+            <ul class="space-y-1 text-xs sm:text-sm text-[#F4F2ED]/90">
+              <li *ngFor="let ev of ch.evidencePoints" class="flex items-start gap-2">
+                <span class="text-amber-400 mt-0.5 flex-shrink-0">▸</span>
+                <span>{{ ev }}</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Ch 03 Quick Breakthrough Toggle -->
+          <div *ngIf="ch.index === 3" class="p-3.5 rounded-xl bg-[#111520] border border-amber-500/35 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <div class="text-[10px] font-mono text-amber-400 font-bold uppercase">Interactive Scheduler Simulation</div>
+              <div class="text-xs sm:text-sm font-bold text-[#F4F2ED]">
+                {{ breakthroughFast ? '~80 seconds (~92.59% Faster Execution)' : '~18 minutes (Baseline Bottleneck Queue)' }}
+              </div>
+            </div>
+            <button
+              type="button"
+              (click)="onBreakthroughToggle(!breakthroughFast)"
+              class="px-3.5 py-1.5 rounded-lg font-mono text-xs font-bold transition-colors cursor-pointer"
+              [ngClass]="breakthroughFast ? 'bg-emerald-500 text-[#090B10]' : 'bg-amber-500 text-[#090B10]'">
+              {{ breakthroughFast ? 'Reset to ~18m Baseline' : 'Optimize Pipeline (~80s)' }}
+            </button>
+          </div>
+
+          <!-- Ch 04 Project Workshop Preview Chips -->
+          <div *ngIf="ch.index === 4" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button
+              *ngFor="let p of projects.slice(0, 4)"
+              type="button"
+              (click)="onWorkshopProjectChanged(p); openWorkshop('ALL')"
+              class="p-2.5 rounded-lg bg-[#111520] border border-[#F4F2ED]/10 hover:border-amber-400 text-left transition-colors cursor-pointer">
+              <div class="text-[9.5px] font-mono text-amber-400 truncate">{{ p.provenanceLabel }}</div>
+              <div class="text-xs font-bold text-[#F4F2ED] truncate">{{ p.name }}</div>
+            </button>
+          </div>
+
+          <!-- Ch 05 MBA Concept Switcher -->
+          <div *ngIf="ch.index === 5" class="p-3.5 rounded-xl bg-[#111520] border border-[#F4F2ED]/12 space-y-2">
+            <div class="text-[10px] font-mono text-amber-400 font-bold uppercase">IIM Kozhikode Lenses Applied</div>
+            <div class="flex flex-wrap gap-1.5">
+              <button
+                *ngFor="let d of mbaDomains; let di = index"
+                type="button"
+                (click)="selectedMbaIndex = di"
+                class="px-2.5 py-1 rounded text-[10.5px] font-mono border transition-colors cursor-pointer"
+                [ngClass]="selectedMbaIndex === di
+                  ? 'bg-amber-500 text-[#090B10] border-amber-500 font-bold'
+                  : 'bg-[#090B10] text-[#B6BCCB] border-[#F4F2ED]/10 hover:border-amber-400/40'">
+                {{ d.name }}
+              </button>
+            </div>
+            <p class="text-xs text-[#F4F2ED]/85">{{ mbaDomains[selectedMbaIndex].focus }}</p>
+          </div>
+
+          <!-- Tags & Action Footer (Natural Height, Zero Trailing Void) -->
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-[#F4F2ED]/10">
+            <div class="flex flex-wrap gap-1.5">
+              <span *ngFor="let tag of ch.tags" class="px-2 py-0.5 rounded bg-[#111520] border border-[#F4F2ED]/10 text-[10px] font-mono text-[#B6BCCB]">
+                {{ tag }}
+              </span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button
+                *ngIf="ch.actionLabel"
+                type="button"
+                (click)="handleChapterAction(ch)"
+                class="max-w-full px-3.5 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#090B10] font-mono text-[11px] font-bold transition-colors cursor-pointer text-center whitespace-normal break-words">
+                {{ ch.actionLabel }} →
+              </button>
+              <button
+                *ngIf="i < chapters.length - 1"
+                type="button"
+                (click)="selectChapter(i + 1)"
+                class="px-3 py-2 rounded-lg border border-[#F4F2ED]/15 hover:border-amber-400/50 text-[11px] font-mono text-[#B6BCCB] hover:text-white transition-colors cursor-pointer">
+                Next ↓
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Chapter 08 Epilogue & Direct Recruiter Connection Gateway -->
+        <section id="story-connect" class="scroll-mt-28 rounded-2xl bg-[#0D1018]/90 backdrop-blur-md border border-[#F4F2ED]/15 p-6 sm:p-8 space-y-6 shadow-2xl">
+          <div class="space-y-2 pb-5 border-b border-[#F4F2ED]/10">
+            <div class="text-xs font-mono text-amber-400 uppercase tracking-wider font-bold">
+              CHAPTER 08 · CONNECT &amp; EXPLORE
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-[#F4F2ED]">
+              Ready for High-Impact Technology &amp; Product Conversations
+            </h2>
+            <p class="text-sm text-[#B6BCCB] leading-relaxed">
+              Interested in Software &amp; Cloud Systems Engineering, Technical Product Management, Innovation, and Executive Leadership tracks.
+            </p>
+            <div class="flex flex-wrap gap-2.5 pt-2">
+              <button
+                type="button"
+                (click)="downloadResume()"
+                class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-[#090B10] font-mono text-xs font-bold transition-colors cursor-pointer">
+                ATS Resume (PDF) ↓
+              </button>
+              <a href="https://linkedin.com/in/harshalraajpatnaik/" target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-2 rounded-lg border border-[#F4F2ED]/20 hover:border-amber-400 text-[#F4F2ED] font-mono text-xs transition-colors">
+                LinkedIn ↗
+              </a>
+              <a href="https://github.com/harshalraajpatnaik" target="_blank" rel="noopener noreferrer"
+                 class="px-4 py-2 rounded-lg border border-[#F4F2ED]/20 hover:border-amber-400 text-[#F4F2ED] font-mono text-xs transition-colors">
+                GitHub ↗
+              </a>
+              <button
+                type="button"
+                (click)="switchToRecruiter()"
+                class="px-4 py-2 rounded-lg border border-sky-400/40 bg-sky-400/10 hover:bg-sky-400/20 text-sky-300 font-mono text-xs transition-colors cursor-pointer">
+                Explore My Profile ↗
+              </button>
+            </div>
+          </div>
+
+          <!-- Direct Contact Form -->
+          <div class="space-y-4">
+            <div class="text-xs font-mono text-[#B6BCCB]">
+              Email: <a href="mailto:harshalraajpatnaik@outlook.com" class="text-amber-400 hover:underline">harshalraajpatnaik&#64;outlook.com</a>
+            </div>
+
+            <div *ngIf="contactState === 'success'" class="p-4 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 text-xs font-mono space-y-2">
+              <div class="font-bold">Message transmitted successfully.</div>
+              <button type="button" (click)="resetContact()" class="underline text-[#F4F2ED] cursor-pointer">Send another message</button>
+            </div>
+
+            <div *ngIf="contactState === 'error'" class="p-4 rounded-xl bg-red-500/15 border border-red-500/35 text-red-300 text-xs font-mono space-y-2">
+              <div class="font-bold">Direct dispatch fallback triggered.</div>
+              <p>Reach Harshal directly at <a href="mailto:harshalraajpatnaik@outlook.com" class="underline text-amber-400">harshalraajpatnaik&#64;outlook.com</a>.</p>
+            </div>
+
+            <form *ngIf="contactState !== 'success'" (ngSubmit)="submitContact()" class="space-y-3 font-mono text-xs">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <input type="text" [(ngModel)]="contactName" name="contactName" required placeholder="Your Name / Organization"
+                       class="px-3.5 py-2.5 rounded-lg bg-[#111520] border border-[#F4F2ED]/15 focus:border-amber-400 outline-none text-[#F4F2ED]">
+                <input type="email" [(ngModel)]="contactEmail" name="contactEmail" required placeholder="Work Email"
+                       class="px-3.5 py-2.5 rounded-lg bg-[#111520] border border-[#F4F2ED]/15 focus:border-amber-400 outline-none text-[#F4F2ED]">
+              </div>
+              <textarea [(ngModel)]="contactMessage" name="contactMessage" required rows="3" placeholder="Opportunity, architecture discussion, or role overview..."
+                        class="w-full px-3.5 py-2.5 rounded-lg bg-[#111520] border border-[#F4F2ED]/15 focus:border-amber-400 outline-none text-[#F4F2ED] resize-none"></textarea>
+              <button type="submit" [disabled]="contactState === 'loading' || !contactName || !contactEmail || !contactMessage"
+                      class="px-5 py-2.5 rounded-lg bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-[#090B10] font-bold transition-colors cursor-pointer">
+                {{ contactState === 'loading' ? 'Sending...' : 'Send Message →' }}
+              </button>
+            </form>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- ── RIGHT COLUMN: Minimalist Lower-Right Cinema Director Controls (Desktop >= 1024px) ── -->
+      <!-- Keeps 85%+ of the right viewport unobstructed for the full-bleed animated MP4 character stage -->
+      <aside class="hidden lg:block lg:col-span-5 lg:col-start-8 lg:sticky lg:top-[calc(100vh-232px)]">
+
+        <div class="rounded-2xl overflow-hidden bg-[#0B0E16]/90 backdrop-blur-xl border border-[#F4F2ED]/20 shadow-[0_24px_65px_rgba(0,0,0,0.8)] transition-colors hover:border-amber-500/40">
+          <div class="p-4 space-y-3">
+
+            <!-- Top Bar: Now Playing + Sound Invite + Play/Pause -->
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="w-2 h-2 rounded-full flex-shrink-0"
+                      [ngClass]="videoPlaying && motionEnabled && !manualPaused ? 'bg-amber-400 animate-pulse' : 'bg-[#848B9D]'">
+                </span>
+                <span class="font-mono text-[10.5px] font-bold tracking-wider text-amber-400 truncate">
+                  CH {{ connectActive ? '08' : activeChapter.code }} · {{ (connectActive ? 'Connect' : activeChapter.navLabel) | uppercase }}
+                </span>
+              </div>
+
+              <div class="flex items-center gap-1.5 flex-shrink-0">
+                <button
+                  type="button"
+                  (click)="toggleAudio()"
+                  [attr.aria-pressed]="audioEnabled"
+                  class="px-2.5 py-1 rounded-md border font-mono text-[10px] font-bold transition-all cursor-pointer flex items-center gap-1"
+                  [ngClass]="audioEnabled
+                    ? 'bg-amber-500/20 border-amber-400/50 text-amber-300'
+                    : 'bg-[#131826] border-[#F4F2ED]/20 hover:border-amber-400/50 text-[#F4F2ED]'">
+                  <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path *ngIf="audioEnabled" d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <line *ngIf="!audioEnabled" x1="22" y1="9" x2="16" y2="15"/>
+                    <line *ngIf="!audioEnabled" x1="16" y1="9" x2="22" y2="15"/>
+                  </svg>
+                  <span>{{ audioEnabled ? 'Film Sound On' : 'Enable Film Sound' }}</span>
+                </button>
+
+                <button
+                  type="button"
+                  (click)="toggleVideoPlay()"
+                  [attr.aria-label]="manualPaused ? 'Resume chapter video' : 'Pause chapter video'"
+                  title="Play / Pause scene"
+                  class="px-2 py-1 rounded-md bg-[#131826] border border-[#F4F2ED]/20 hover:border-amber-400/40 font-mono text-[10px] text-[#B6BCCB] hover:text-white transition-colors cursor-pointer">
+                  {{ manualPaused || !motionEnabled ? '▶' : '❚❚' }}
+                </button>
+              </div>
+            </div>
+
+            <!-- Chapter Hook Caption -->
+            <p class="text-xs text-[#F4F2ED]/95 leading-relaxed">
+              {{ connectActive ? 'Open to Engineering Architecture, Technical Product & Leadership roles—reach out directly.' : (activeChapter.curiosityHook || activeChapter.coreLine) }}
+            </p>
+
+            <!-- Chapter-Specific Interactive Strip + Primary Explore Link -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F4F2ED]/15">
+              <button
+                *ngIf="!connectActive && activeChapter.index === 3"
+                type="button"
+                (click)="onBreakthroughToggle(!breakthroughFast)"
+                class="px-2.5 py-1 rounded-md font-mono text-[10px] font-bold transition-colors cursor-pointer"
+                [ngClass]="breakthroughFast ? 'bg-emerald-500 text-[#090B10]' : 'bg-amber-500/20 border border-amber-500/40 text-amber-300 hover:bg-amber-500/30'">
+                {{ breakthroughFast ? 'Optimized ~80s (-92.59%) · Reset' : 'Run Speedup (~18m → ~80s)' }}
+              </button>
+
+              <span *ngIf="connectActive || activeChapter.index !== 3" class="text-[10.5px] font-mono text-[#B6BCCB] truncate">
+                {{ connectActive ? 'Direct Contact & Resume' : activeChapter.location }}
+              </span>
+
+              <button
+                *ngIf="!connectActive && activeChapter.actionLabel"
+                type="button"
+                (click)="handleChapterAction(activeChapter)"
+                class="ml-auto px-3 py-1 rounded-md bg-amber-500 hover:bg-amber-400 text-[#090B10] font-mono text-[10.5px] font-bold transition-colors cursor-pointer">
+                {{ activeChapter.actionLabel }} ↗
+              </button>
+
+              <button
+                *ngIf="connectActive"
+                type="button"
+                (click)="switchToRecruiter()"
+                class="ml-auto px-3 py-1 rounded-md bg-amber-500 hover:bg-amber-400 text-[#090B10] font-mono text-[10.5px] font-bold transition-colors cursor-pointer">
+                Explore My Profile ↗
+              </button>
+            </div>
+          </div>
+
+          <!-- Hairline Film Progress Indicator -->
+          <div class="h-[2.5px] w-full bg-[#F4F2ED]/10 overflow-hidden">
+            <div
+              class="h-full bg-amber-400 transition-all duration-200 ease-linear"
+              [style.width.%]="videoProgress">
+            </div>
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- Recruiter Quick-Access Dossier Drawer (All 8 Required Sections inside Story Mode) -->
+  <app-profile-quick-drawer
+    [open]="profileDrawerOpen"
+    [activeSection]="profileDrawerSection"
+    (close)="profileDrawerOpen = false"
+    (openFullRecruiterMode)="switchToRecruiter()">
+  </app-profile-quick-drawer>
+
+  <!-- Chapter 03 Breakthrough Case Study Dialog -->
+  <app-breakthrough-case-study
+    [open]="breakthroughOpen"
+    [optimized]="breakthroughFast"
+    (optimizedChange)="onBreakthroughToggle($event)"
+    (close)="breakthroughOpen = false">
+  </app-breakthrough-case-study>
+
+  <!-- Chapter 04 Project Workshop Case Study Workspace -->
+  <app-workshop-drawer
+    [open]="workshopOpen"
+    [initialFilter]="workshopFilter"
+    (close)="workshopOpen = false"
+    (projectChanged)="onWorkshopProjectChanged($event)">
+  </app-workshop-drawer>
+
+</div>

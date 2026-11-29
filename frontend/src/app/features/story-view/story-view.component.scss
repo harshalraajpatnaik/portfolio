@@ -1,0 +1,28 @@
+:host {
+  display: block;
+  background-color: #090b10;
+  color: #f4f2ed;
+}
+
+.story-shell {
+  min-height: 100vh;
+}
+
+.border-amber-500-active {
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+canvas {
+  touch-action: pan-y;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
