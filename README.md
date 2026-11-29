@@ -147,7 +147,7 @@ java -jar target/portfolio-backend-1.0.0.jar
 ```bash
 cd frontend
 npm run build
-# Output: frontend/dist/frontend/
+# Output: frontend/dist/frontend/browser/
 ```
 
 ---
